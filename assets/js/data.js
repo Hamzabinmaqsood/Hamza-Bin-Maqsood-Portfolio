@@ -89,16 +89,16 @@ const portfolioData = {
       live: ""
     },
     {
-      title: "KissanKiPeychan — GAM Backend API",
+      title: "KissanKiPehchan — Agri-Tech & Farm Backend",
       category: "Backend",
-      description: "Company backend API work for Green Agri Mall location data imported from Excel and exposed through a structured endpoint.",
+      description: "Multi-app Django backend supporting crop recommendations, mandi pricing, NDVI/weather reporting, PDF generation, voice endpoints, and community workflows.",
       points: [
-        "Created database model and import workflow for Excel-based location records.",
-        "Implemented GET API with pagination, search/filtering, and coordinate validation.",
-        "Worked with Django REST Framework and production-style backend testing."
+        "Built modular Django apps covering crop recommendations, mandi rate fetching, farm/dashboard workflows, and community moderation.",
+        "Implemented NDVI and weather service integrations alongside custom PDF report generation with multilingual/Urdu font support.",
+        "Added database backup commands, REST endpoints, and structured data/admin tooling."
       ],
-      tags: ["Django", "DRF", "PostgreSQL", "Excel Import", "REST API"],
-      github: "",
+      tags: ["Python", "Django", "DRF", "PostgreSQL", "REST APIs", "PDF Generation"],
+      github: "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend",
       live: ""
     },
     {
