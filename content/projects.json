@@ -51,10 +51,7 @@
     "testEndpoint": "/chat",
     "visible": true,
     "order": 2
-  }
-]
-
-[
+  },
   {
     "title": "Tourista — AI Powered Tourism Platform",
     "category": "AI",
@@ -74,7 +71,7 @@
     "github": "https://github.com/Hamzabinmaqsood",
     "live": "",
     "visible": true,
-    "order": 1
+    "order": 3
   },
   {
     "title": "KissanKiPehchan — Agri-Tech & Farm Backend",
@@ -96,7 +93,7 @@
     "github": "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend",
     "live": "",
     "visible": true,
-    "order": 2
+    "order": 4
   },
   {
     "title": "AI Recommendation API",
@@ -116,7 +113,7 @@
     "github": "https://github.com/Hamzabinmaqsood",
     "live": "",
     "visible": true,
-    "order": 3
+    "order": 5
   },
   {
     "title": "Multi-Vendor E-Commerce Backend",
@@ -137,7 +134,7 @@
     "github": "https://github.com/Hamzabinmaqsood",
     "live": "",
     "visible": true,
-    "order": 4
+    "order": 6
   },
   {
     "title": "Enterprise Workforce Management Modules",
@@ -157,7 +154,7 @@
     "github": "",
     "live": "",
     "visible": true,
-    "order": 5
+    "order": 7
   },
   {
     "title": "Student Management System",
@@ -178,6 +175,6 @@
     "github": "https://github.com/Hamzabinmaqsood",
     "live": "",
     "visible": true,
-    "order": 6
+    "order": 8
   }
 ]
