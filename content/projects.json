@@ -1,5 +1,61 @@
 [
   {
+    "title": "AI Lead Qualification & CRM Router",
+    "category": "AI",
+    "description": "Webhook-driven lead scoring and routing pipeline using n8n, Google Gemini structured outputs, Google Sheets CRM logging, and real-time Discord sales alerts.",
+    "points": [
+      "Scores inbound leads (1-10), classifies hot/warm/cold tiers, summarizes needs, and drafts outreach replies via Gemini.",
+      "Logs normalized records to Google Sheets and routes hot leads (score >= 7) to Discord with draft responses.",
+      "Packaged with Docker Compose, environment isolation, and exported workflow JSON."
+    ],
+    "tags": [
+      "n8n",
+      "Google Gemini",
+      "Webhooks",
+      "Google Sheets",
+      "Discord",
+      "Docker"
+    ],
+    "github": "https://github.com/Hamzabinmaqsood/n8n-lead-agent",
+    "live": "",
+    "screenshot": "assets/images/projects/n8n-lead-agent.png",
+    "testPayload": {
+      "name": "Sara Khan",
+      "email": "sara@northstarops.io",
+      "company": "Northstar Ops",
+      "message": "We need automated lead qualification, CRM syncing, and instant sales alerts."
+    },
+    "visible": true,
+    "order": 1
+  },
+  {
+    "title": "Grounded RAG Knowledge Base API & UI",
+    "category": "AI",
+    "description": "Asynchronous FastAPI and PostgreSQL (pgvector) RAG backend with HNSW cosine similarity search, Gemini embeddings, verifiable citations, and a web chat UI.",
+    "points": [
+      "Ingests PDF, Markdown, and TXT files, chunks with overlap, and generates 768-dim normalized Gemini embeddings.",
+      "Executes cosine similarity retrieval in PostgreSQL pgvector with source filenames, chunk indices, and match scores.",
+      "Includes a browser interface for document ingestion, deletion, Top-K tuning, and grounded Q&A."
+    ],
+    "tags": [
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Google Gemini",
+      "Async Python",
+      "Docker"
+    ],
+    "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
+    "live": "",
+    "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
+    "testEndpoint": "/chat",
+    "visible": true,
+    "order": 2
+  }
+]
+
+[
+  {
     "title": "Tourista — AI Powered Tourism Platform",
     "category": "AI",
     "description": "A smart tourism platform focused on AI-assisted travel planning, recommendations, and structured backend workflows.",
