@@ -23,7 +23,7 @@
       "name": "Sara Khan",
       "email": "sara@northstarops.io",
       "company": "Northstar Ops",
-      "message": "We need automated lead qualification, CRM syncing, and instant sales alerts."
+      "message": "We receive 40 inbound leads daily and need automated AI qualification, CRM logging, and instant team alerts launched this month."
     },
     "visible": true,
     "order": 1
@@ -46,32 +46,11 @@
       "Docker"
     ],
     "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
-    "live": "",
+    "live": "https://fastapi-pgvector-rag.onrender.com",
     "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
     "testEndpoint": "/chat",
     "visible": true,
     "order": 2
-  },
-  {
-    "title": "Tourista — AI Powered Tourism Platform",
-    "category": "AI",
-    "description": "A smart tourism platform focused on AI-assisted travel planning, recommendations, and structured backend workflows.",
-    "points": [
-      "Built backend modules for users, travel planning, and data-driven features.",
-      "Worked on AI-assisted recommendations and smart travel planning concepts.",
-      "Designed database-backed workflows and scalable application logic."
-    ],
-    "tags": [
-      "Python",
-      "Django",
-      "PostgreSQL",
-      "AI Integration",
-      "REST APIs"
-    ],
-    "github": "https://github.com/Hamzabinmaqsood",
-    "live": "",
-    "visible": true,
-    "order": 3
   },
   {
     "title": "KissanKiPehchan — Agri-Tech & Farm Backend",
@@ -93,22 +72,43 @@
     "github": "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend",
     "live": "",
     "visible": true,
+    "order": 3
+  },
+  {
+    "title": "Tourista — AI Powered Tourism Platform",
+    "category": "AI",
+    "description": "Smart tourism backend focused on AI-assisted travel planning, structured itineraries, recommendations, and relational data workflows.",
+    "points": [
+      "Built backend modules for user profiles, travel planning workflows, and recommendation logic.",
+      "Structured relational database models and REST endpoints for application features.",
+      "Designed modular service boundaries for scalable feature expansion."
+    ],
+    "tags": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "AI Integration",
+      "REST APIs"
+    ],
+    "github": "https://github.com/Hamzabinmaqsood",
+    "live": "",
+    "visible": true,
     "order": 4
   },
   {
     "title": "AI Recommendation API",
     "category": "AI",
-    "description": "A backend API concept for intelligent recommendation workflows using Python and FastAPI.",
+    "description": "API-first backend service in Python and FastAPI for structured AI recommendation and scoring workflows.",
     "points": [
-      "Designed clean REST endpoints with structured JSON responses.",
-      "Used request validation and modular backend architecture.",
-      "Focused on API-first design for AI-assisted application features."
+      "Designed validated request/response schemas and clean REST endpoints with FastAPI.",
+      "Separated business logic and data access for predictable API behavior.",
+      "Built for straightforward integration into web and mobile clients."
     ],
     "tags": [
       "FastAPI",
       "Python",
       "PostgreSQL",
-      "AI APIs"
+      "REST APIs"
     ],
     "github": "https://github.com/Hamzabinmaqsood",
     "live": "",
@@ -118,11 +118,11 @@
   {
     "title": "Multi-Vendor E-Commerce Backend",
     "category": "Backend",
-    "description": "A role-based e-commerce backend system with admin, store admin, customer modules, carts, and product workflows.",
+    "description": "Role-based e-commerce backend supporting admin, store vendor, and customer workflows across catalogs, carts, and orders.",
     "points": [
-      "Implemented authentication, role-based access, and product management workflows.",
-      "Designed relational database tables for users, stores, products, carts, and orders.",
-      "Practiced modular backend architecture and business logic separation."
+      "Implemented role-based access control across platform admins, store owners, and buyers.",
+      "Normalized relational tables for users, storefronts, products, carts, and order states.",
+      "Structured modular backend logic around transactional data integrity."
     ],
     "tags": [
       "Backend",
@@ -153,13 +153,13 @@
     ],
     "github": "",
     "live": "",
-    "visible": true,
+    "visible": false,
     "order": 7
   },
   {
     "title": "Student Management System",
     "category": "Backend",
-    "description": "A database-driven academic management project focused on CRUD operations, validation, and structured data handling.",
+    "description": "Database-driven academic management project focused on CRUD operations, validation, and structured data handling.",
     "points": [
       "Implemented student records, forms, validation, and database operations.",
       "Practiced CRUD workflows and relational data handling.",
@@ -174,7 +174,7 @@
     ],
     "github": "https://github.com/Hamzabinmaqsood",
     "live": "",
-    "visible": true,
+    "visible": false,
     "order": 8
   }
 ]
