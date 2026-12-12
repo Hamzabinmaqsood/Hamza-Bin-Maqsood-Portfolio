@@ -1,14 +1,14 @@
 {
-  "heroIntro": "Hello, I'm Hamza Bin Maqsood.",
-  "heroOpening": "Building digital",
-  "heroAccent": "systems",
-  "heroClosing": "that work beautifully.",
-  "heroDescription": "I engineer dependable APIs, clean backend architecture, and thoughtful AI-powered workflows with Python, Django, FastAPI, and PostgreSQL.",
-  "aboutParagraph1": "I'm a Software Engineering graduate focused on Python backend development, REST API design, relational databases, authentication workflows, and AI-powered applications. I enjoy turning complex requirements into maintainable, dependable software.",
-  "aboutParagraph2": "My experience includes enterprise application workflows, internships, and personal projects. I approach each challenge with curiosity, clear communication, and a strong focus on fundamentals.",
-  "location": "Islamabad, Pakistan",
-  "contactDescription": "Interested in backend development, thoughtful products, or AI integrations? I'd love to hear about your idea.",
+  "heroIntro": "AI Workflow Automation · Grounded RAG · Backend Systems",
+  "heroOpening": "I build",
+  "heroAccent": "production AI pipelines",
+  "heroClosing": "and reliable backends.",
+  "heroDescription": "Software Engineer specializing in n8n lead/CRM automation, FastAPI + pgvector RAG knowledge bases with verifiable citations, and scalable Python, Django, and PostgreSQL backends.",
+  "aboutParagraph1": "I'm a Software Engineering graduate focused on Python backend development, REST API design, relational databases, and production AI workflows. I turn complex requirements and messy operational bottlenecks into maintainable, dependable software.",
+  "aboutParagraph2": "My experience spans enterprise application workflows, backend engineering roles, and end-to-end AI builds packaged with Docker and clean documentation. I approach every project with clear communication and a strong focus on engineering fundamentals.",
+  "location": "Islamabad, Pakistan · Working remotely worldwide",
+  "contactDescription": "Need an n8n automation pipeline, a grounded RAG knowledge base, or a Python backend service? Send over your workflow, data format, and timeline.",
   "email": "hbinmaqsood@gmail.com",
-  "seoTitle": "Hamza Bin Maqsood | Python Backend Developer & Software Engineer",
-  "seoDescription": "Hamza Bin Maqsood is a Python backend developer and software engineer building reliable APIs, Django and FastAPI applications, PostgreSQL systems, and AI integrations. Explore projects, experience, and certifications."
+  "seoTitle": "Hamza Bin Maqsood | AI Automation & Python Backend Engineer",
+  "seoDescription": "Hamza Bin Maqsood is a Software Engineer and Python Backend Developer building n8n AI automation workflows, FastAPI + pgvector RAG knowledge bases, and reliable Django/PostgreSQL APIs."
 }
