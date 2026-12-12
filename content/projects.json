@@ -19,6 +19,8 @@
     "github": "https://github.com/Hamzabinmaqsood/n8n-lead-agent",
     "live": "",
     "screenshot": "assets/images/projects/n8n-lead-agent.png",
+    "secondaryScreenshot": "assets/images/projects/n8n-discord-alert.png",
+    "architecture": "Webhook (JSON) -> Gemini Structured Scorer -> Score >= 7 Switch -> Google Sheets CRM + Discord Alert",
     "testPayload": {
       "name": "Sara Khan",
       "email": "sara@northstarops.io",
@@ -48,6 +50,7 @@
     "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
     "live": "https://fastapi-pgvector-rag.onrender.com",
     "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
+    "architecture": "Upload (PDF/MD/TXT) -> Overlap Chunker -> Gemini 768-d Embeddings -> Neon pgvector HNSW -> Grounded Citations"
     "testEndpoint": "/chat",
     "visible": true,
     "order": 2
