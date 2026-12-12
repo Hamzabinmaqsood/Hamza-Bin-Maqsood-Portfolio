@@ -50,7 +50,7 @@
     "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
     "live": "https://fastapi-pgvector-rag.onrender.com",
     "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
-    "architecture": "Upload (PDF/MD/TXT) -> Overlap Chunker -> Gemini 768-d Embeddings -> Neon pgvector HNSW -> Grounded Citations"
+    "architecture": "Upload (PDF/MD/TXT) -> Overlap Chunker -> Gemini 768-d Embeddings -> Neon pgvector HNSW -> Grounded Citations",
     "testEndpoint": "/chat",
     "visible": true,
     "order": 2
