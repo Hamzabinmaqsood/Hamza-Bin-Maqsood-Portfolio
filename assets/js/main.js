@@ -68,7 +68,9 @@
     const github = safeURL(project.github);
     const live = safeURL(project.live);
     const shot = safeAssetPath(project.screenshot);
-    const hasTest = Boolean(live || project.testPayload || project.testEndpoint);
+    const secondaryShot = safeAssetPath(project.secondaryScreenshot);
+    const architecture = typeof project.architecture === 'string' ? project.architecture.trim() : '';
+    const hasTest = Boolean(live || project.testPayload || project.testEndpoint || secondaryShot);
 
     return `<article class="project-card">
       ${shot ? `<div class="project-media"><img src="${escapeHTML(shot)}" alt="${escapeHTML(project.title)} preview" loading="lazy" /></div>` : ''}
@@ -78,12 +80,13 @@
       </div>
       <h3>${escapeHTML(project.title)}</h3>
       <p>${escapeHTML(project.description)}</p>
+      ${architecture ? `<p class="project-arch"><strong>Pipeline:</strong> <code>${escapeHTML(architecture)}</code></p>` : ''}
       <ul class="project-points">${(Array.isArray(project.points) ? project.points : []).slice(0, 3).map(p => `<li>${escapeHTML(p)}</li>`).join('')}</ul>
       <div class="project-tags">${(Array.isArray(project.tags) ? project.tags : []).map(t => `<span>${escapeHTML(t)}</span>`).join('')}</div>
       <div class="project-links">
         ${github ? `<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">Source code ↗</a>` : ''}
         ${live ? `<a href="${escapeHTML(live)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>` : ''}
-        ${hasTest ? `<button type="button" class="project-try-btn" data-project-index="${index}">Test / Try ↗</button>` : ''}
+        ${hasTest ? `<button type="button" class="project-try-btn" data-project-index="${index}">${secondaryShot && !live && !project.testPayload && !project.testEndpoint ? 'Output preview ↗' : 'Test / Try ↗'}</button>` : ''}
         ${!github && !live && !hasTest ? '<span class="muted-link">Project details available on request</span>' : ''}
       </div>
     </article>`;
@@ -147,6 +150,8 @@
 
       const live = safeURL(project.live);
       const github = safeURL(project.github);
+      const secondaryShot = safeAssetPath(project.secondaryScreenshot);
+      const architecture = typeof project.architecture === 'string' ? project.architecture.trim() : '';
       const endpoint = typeof project.testEndpoint === 'string' && project.testEndpoint.trim()
         ? project.testEndpoint.trim()
         : '';
@@ -157,6 +162,12 @@
       const parts = [];
       if (project.description) {
         parts.push(`<p>${escapeHTML(project.description)}</p>`);
+      }
+      if (architecture) {
+        parts.push(`<div><strong>Architecture:</strong> <code>${escapeHTML(architecture)}</code></div>`);
+      }
+      if (secondaryShot) {
+        parts.push(`<div><strong>Verified Output Preview:</strong><img src="${escapeHTML(secondaryShot)}" alt="${escapeHTML(project.title)} output preview" loading="lazy" style="margin-top:0.5rem;width:100%;border-radius:8px;display:block;" /></div>`);
       }
       if (endpoint) {
         parts.push(`<div><strong>Test Endpoint:</strong> <code>${escapeHTML(endpoint)}</code></div>`);
