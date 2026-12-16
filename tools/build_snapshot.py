@@ -40,10 +40,11 @@ def icon(name='out'):
     return f'<svg aria-hidden="true"><use href="#{name}"/></svg>'
 
 
-def link(url, title):
+def link(url, title, context=""):
     if not safe(url):
         return ''
-    return f'<a href="{safe(url)}" target="_blank" rel="noopener noreferrer">{e(title)} {icon()}</a>'
+    label = f' aria-label="{e(title)} for {e(context)}"' if context else ''
+    return f'<a href="{safe(url)}"{label} target="_blank" rel="noopener noreferrer">{e(title)} {icon()}</a>'
 
 
 def tags(row):
@@ -76,13 +77,13 @@ def project(x, n):
             details += (f'<figure><a href="{url}" target="_blank" rel="noopener noreferrer">'
                         f'<img loading="lazy" src="{url}" alt="{caption}">'
                         f'<figcaption>Open full screenshot {icon()}</figcaption></a></figure>')
-    links = link(x.get('github'), 'Source code') + link(x.get('live'), 'Live demo')
+    links = link(x.get('github'), 'Source code', x['title']) + link(x.get('live'), 'Live demo', x['title'])
     more = ''
     if details:
-        more = f"""<details class="project-notes"><summary>Case study {icon('plus')}</summary>
+        more = f"""<details class="project-notes"><summary aria-label="Case study for {title}">Case study {icon('plus')}</summary>
           <div class="notes">{details}<div class="row-links">{links}</div></div>
         </details>"""
-    return f"""<article class="project {'featured' if demo else 'compact'}" data-category="{cat}">
+    return f"""<article aria-label="{title}" class="project {'featured' if demo else 'compact'}" data-category="{cat}">
       {demo}
       <div class="project-copy">
         <div class="meta"><span>{n:02} / {cat}</span></div>
@@ -112,7 +113,7 @@ def credential(x):
     thumbnail = ''
     if image:
         thumbnail = f'<a class="thumb" aria-label="Preview {title}" href="{image}"><img width="128" height="90" alt="" loading="lazy" src="{image}"></a>'
-    actions = link(x.get('file'), 'Document') + link(x.get('verificationUrl'), 'Verify')
+    actions = link(x.get('file'), 'Document', x['title']) + link(x.get('verificationUrl'), 'Verify', x['title'])
     return f"""<article class="credential" data-category="{e(x.get('category') or 'Other')}">
       {thumbnail}<div><div class="meta">{e(x.get('issuer'))} {award}</div>
       <h3>{title}</h3><p>{e(x.get('dateText'))}</p>

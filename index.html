@@ -106,7 +106,7 @@
       <p class="sr-only" role="status" id="count"></p>
       <div class="work-grid">
         <!-- STATIC_PROJECTS_START -->
-<article class="project featured" data-category="AI">
+<article aria-label="DocuMind" class="project featured" data-category="AI">
       <div class="demo docs" data-demo="docs">
   <div class="panel">
     <div class="panel-head"><span class="appmark">D</span> DocuMind <small>Sample policy</small></div>
@@ -127,12 +127,12 @@
         <h3>DocuMind</h3>
         <p>Ask a question about a document, then open the exact passage behind the answer. Built for people who need to check a policy before replying.</p>
         <ul class="tags"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>Gemini</li></ul>
-        <div class="row-links"><details class="project-notes"><summary>Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>A support agent needs to know what a policy actually covers. The web interface accepts PDF, Markdown and text files, then splits the text into overlapping passages.</p><p>Gemini turns each passage into a vector. PostgreSQL and pgvector find the passages most similar to the question. The API returns filenames, passage numbers, excerpts and similarity scores.</p><p>The example compares a question the policy answers with one it leaves open. Both use the same fictional policy.</p><p class="flow">Upload → Text passages → Vector search → Answer with sources</p><figure><a href="assets/images/projects/fastapi-pgvector-rag.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/fastapi-pgvector-rag.png" alt="DocuMind · Project screenshot"><figcaption>Open full screenshot <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for DocuMind">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="notes"><p>A support agent needs to know what a policy actually covers. The web interface accepts PDF, Markdown and text files, then splits the text into overlapping passages.</p><p>Gemini turns each passage into a vector. PostgreSQL and pgvector find the passages most similar to the question. The API returns filenames, passage numbers, excerpts and similarity scores.</p><p>The example compares a question the policy answers with one it leaves open. Both use the same fictional policy.</p><p class="flow">Upload → Text passages → Vector search → Answer with sources</p><figure><a href="assets/images/projects/fastapi-pgvector-rag.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/fastapi-pgvector-rag.png" alt="DocuMind · Project screenshot"><figcaption>Open full screenshot <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag" aria-label="Source code for DocuMind" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+        </details><a href="https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag" aria-label="Source code for DocuMind" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </article>
-<article class="project featured" data-category="Full-stack">
+<article aria-label="The Azadi Times" class="project featured" data-category="Full-stack">
       <div class="demo press" data-demo="press">
   <div class="panel">
     <div class="panel-head"><span class="appmark">W</span> WordPress <small>Example article</small></div>
@@ -152,12 +152,12 @@
         <h3>The Azadi Times</h3>
         <p>Editors can keep publishing in WordPress while readers browse a Next.js site. A PHP plugin connects the two and refreshes cached pages when an article changes.</p>
         <ul class="tags"><li>PHP</li><li>WordPress</li><li>Next.js</li><li>TypeScript</li></ul>
-        <div class="row-links"><details class="project-notes"><summary>Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>A newsroom needs to keep its existing editing workflow and article URLs. The frontend reads posts, authors and categories from the WordPress REST API.</p><p>The PHP plugin sends a refresh request when an editor publishes an update. Next.js can then serve the updated story without a full site rebuild.</p><p>The integration also handles reader accounts, comments and membership access. The illustration uses a fictional article and never publishes anything.</p><p class="flow">WordPress → PHP hook → Next.js revalidation → Reader</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/The-Azadi-Times" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/The-Azadi-Times" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for The Azadi Times">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="notes"><p>A newsroom needs to keep its existing editing workflow and article URLs. The frontend reads posts, authors and categories from the WordPress REST API.</p><p>The PHP plugin sends a refresh request when an editor publishes an update. Next.js can then serve the updated story without a full site rebuild.</p><p>The integration also handles reader accounts, comments and membership access. The illustration uses a fictional article and never publishes anything.</p><p class="flow">WordPress → PHP hook → Next.js revalidation → Reader</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/The-Azadi-Times" aria-label="Source code for The Azadi Times" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+        </details><a href="https://github.com/Hamzabinmaqsood/The-Azadi-Times" aria-label="Source code for The Azadi Times" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </article>
-<article class="project featured" data-category="Backend">
+<article aria-label="Bilingual crop reports" class="project featured" data-category="Backend">
       <div class="demo geo" data-demo="geo">
   <div class="panel">
     <div class="panel-head"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17C0 7 14 7 20 3c1 13-6 19-15 14ZM3 21l12-11"/></svg></span> Field report <small>Sample data</small></div>
@@ -184,12 +184,12 @@
         <h3>Bilingual crop reports</h3>
         <p>Weekly PDFs put satellite imagery, local forecasts and crop alerts in the same report. Farmers can read the results in English or Urdu.</p>
         <ul class="tags"><li>FastAPI</li><li>PostGIS</li><li>ReportLab</li><li>Python</li></ul>
-        <div class="row-links"><details class="project-notes"><summary>Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>At syntecX, I rebuilt a Django agriculture backend as an asynchronous FastAPI service backed by PostgreSQL and PostGIS. The migration included data checks and login compatibility. The test suite passed 328 tests.</p><p>The reporting service combines Sentinel Hub vegetation indices with OpenWeatherMap forecasts. Rules turn these inputs into alerts for each weekly report.</p><p>I used ReportLab to lay out the PDF in English and Urdu, including right-to-left Nastaliq text. The chart here uses fictional measurements to illustrate the two languages.</p><p class="flow">Field boundary → Satellite &amp; weather data → Rules → Bilingual PDF</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/lims-fastapi" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/lims-fastapi" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Bilingual crop reports">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="notes"><p>At syntecX, I rebuilt a Django agriculture backend as an asynchronous FastAPI service backed by PostgreSQL and PostGIS. The migration included data checks and login compatibility. The test suite passed 328 tests.</p><p>The reporting service combines Sentinel Hub vegetation indices with OpenWeatherMap forecasts. Rules turn these inputs into alerts for each weekly report.</p><p>I used ReportLab to lay out the PDF in English and Urdu, including right-to-left Nastaliq text. The chart here uses fictional measurements to illustrate the two languages.</p><p class="flow">Field boundary → Satellite &amp; weather data → Rules → Bilingual PDF</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/lims-fastapi" aria-label="Source code for Bilingual crop reports" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+        </details><a href="https://github.com/Hamzabinmaqsood/lims-fastapi" aria-label="Source code for Bilingual crop reports" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </article>
-<article class="project featured" data-category="AI">
+<article aria-label="AI lead router" class="project featured" data-category="AI">
       <div class="demo leads" data-demo="leads">
   <div class="panel">
     <div class="panel-head"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6v6a6 6 0 0 0 6 6h4M6 12a6 6 0 0 1 6-6h4"/><circle cx="6" cy="4" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg></span> Sales inbox <small>Sample leads</small></div>
@@ -208,12 +208,12 @@
         <h3>AI lead router</h3>
         <p>Every inquiry goes into Google Sheets. High-priority leads also reach a sales channel in Discord with a draft reply for a person to review.</p>
         <ul class="tags"><li>n8n</li><li>Gemini</li><li>Google Sheets</li><li>Docker</li></ul>
-        <div class="row-links"><details class="project-notes"><summary>Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>A webhook receives the original inquiry. Gemini returns a structured score, a short summary and a suggested response.</p><p>The workflow writes a row to Google Sheets for each lead. The exported rule sends a Discord alert when the score is at least 7 out of 10.</p><p>The workflow JSON and Docker Compose setup are in the repository. Move the cutoff in the example to see who would trigger an alert.</p><p class="flow">Webhook → Gemini → Google Sheets → Conditional Discord alert</p><figure><a href="assets/images/projects/n8n-lead-agent.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/n8n-lead-agent.png" alt="AI lead router · Project screenshot"><figcaption>Open full screenshot <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/n8n-discord-alert.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/n8n-discord-alert.png" alt="Example Discord alert with draft response"><figcaption>Open full screenshot <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/n8n-lead-agent" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/n8n-lead-agent" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for AI lead router">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="notes"><p>A webhook receives the original inquiry. Gemini returns a structured score, a short summary and a suggested response.</p><p>The workflow writes a row to Google Sheets for each lead. The exported rule sends a Discord alert when the score is at least 7 out of 10.</p><p>The workflow JSON and Docker Compose setup are in the repository. Move the cutoff in the example to see who would trigger an alert.</p><p class="flow">Webhook → Gemini → Google Sheets → Conditional Discord alert</p><figure><a href="assets/images/projects/n8n-lead-agent.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/n8n-lead-agent.png" alt="AI lead router · Project screenshot"><figcaption>Open full screenshot <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/n8n-discord-alert.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/n8n-discord-alert.png" alt="Example Discord alert with draft response"><figcaption>Open full screenshot <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/n8n-lead-agent" aria-label="Source code for AI lead router" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+        </details><a href="https://github.com/Hamzabinmaqsood/n8n-lead-agent" aria-label="Source code for AI lead router" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </article>
-<article class="project featured" data-category="Full-stack">
+<article aria-label="Tourista" class="project featured" data-category="Full-stack">
       <div class="demo travel" data-demo="travel">
   <div class="panel">
     <div class="panel-head"><span class="appmark">T</span> Tourista <small>Sample itinerary</small></div>
@@ -239,12 +239,12 @@
         <h3>Tourista</h3>
         <p>I connected React Native screens to a Django REST backend for my final-year travel app. Travelers can organize itineraries and get AI-based trip recommendations.</p>
         <ul class="tags"><li>Python</li><li>Django REST</li><li>React Native</li><li>OpenRouteService</li></ul>
-        <div class="row-links"><details class="project-notes"><summary>Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>I built authentication, user profiles and itinerary management, then connected the mobile interface to those endpoints.</p><p>I integrated OpenRouteService and AI-based recommendation logic for travel planning. I also designed the relational schema and optimized database queries.</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/Tourista-FullStack" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/Tourista-FullStack" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Tourista">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="notes"><p>I built authentication, user profiles and itinerary management, then connected the mobile interface to those endpoints.</p><p>I integrated OpenRouteService and AI-based recommendation logic for travel planning. I also designed the relational schema and optimized database queries.</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/Tourista-FullStack" aria-label="Source code for Tourista" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+        </details><a href="https://github.com/Hamzabinmaqsood/Tourista-FullStack" aria-label="Source code for Tourista" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </article>
-<article class="project featured" data-category="Full-stack">
+<article aria-label="Student records" class="project featured" data-category="Full-stack">
       <div class="demo students" data-demo="students">
   <div class="panel">
     <div class="panel-head"><span class="appmark">S</span> Student records <small>Sample data</small></div>
@@ -266,9 +266,9 @@
         <h3>Student records</h3>
         <p>A searchable register for school staff. One dashboard connects student forms to a Python backend that checks submissions and saves changes.</p>
         <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>Bootstrap</li></ul>
-        <div class="row-links"><details class="project-notes"><summary>Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>This full-stack Python project follows a student record from an HTML form to a persistent database entry.</p><p>Flask routes handle the add, edit and delete actions. SQLite holds the records and the dashboard provides a search view.</p><p>The example shows a small fictional register. Filtering it runs in this browser and does not connect to a student database.</p><p class="flow">Bootstrap form → Flask route → Validation → SQLite</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Student records">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="notes"><p>This full-stack Python project follows a student record from an HTML form to a persistent database entry.</p><p>Flask routes handle the add, edit and delete actions. SQLite holds the records and the dashboard provides a search view.</p><p>The example shows a small fictional register. Filtering it runs in this browser and does not connect to a student database.</p><p class="flow">Bootstrap form → Flask route → Validation → SQLite</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud" aria-label="Source code for Student records" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+        </details><a href="https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud" aria-label="Source code for Student records" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
       </div>
     </article>
 <!-- STATIC_PROJECTS_END -->
@@ -345,27 +345,27 @@
 <article class="credential" data-category="training">
       <a class="thumb" aria-label="Preview Generative and Agentic AI Application Developer" href="assets/images/certificates/pak-angels-generative-agentic-ai.webp"><img width="128" height="90" alt="" loading="lazy" src="assets/images/certificates/pak-angels-generative-agentic-ai.webp"></a><div><div class="meta">Pak Angels <span class="award">★ Top Performer</span></div>
       <h3>Generative and Agentic AI Application Developer</h3><p>Issued Oct 17, 2026</p>
-      <div class="row-links"><a href="assets/docs/certificates/PAGAI-TP-1583.pdf" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://aspirepk.org/hub/certificate/02470fff-1a3a-4489-9450-289bde3b4584/" target="_blank" rel="noopener noreferrer">Verify <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+      <div class="row-links"><a href="assets/docs/certificates/PAGAI-TP-1583.pdf" aria-label="Document for Generative and Agentic AI Application Developer" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://aspirepk.org/hub/certificate/02470fff-1a3a-4489-9450-289bde3b4584/" aria-label="Verify for Generative and Agentic AI Application Developer" target="_blank" rel="noopener noreferrer">Verify <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
     </article>
 <article class="credential" data-category="training">
       <a class="thumb" aria-label="Preview Procurement &amp; Contract Management for Engineering Professionals" href="assets/images/certificates/pec-procurement-contracts.webp"><img width="128" height="90" alt="" loading="lazy" src="assets/images/certificates/pec-procurement-contracts.webp"></a><div><div class="meta">Pakistan Engineering Council (PEC) </div>
       <h3>Procurement &amp; Contract Management for Engineering Professionals</h3><p>Attended Sep 26, 2026</p>
-      <div class="row-links"><a href="assets/docs/certificates/pec-procurement-contracts.png" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+      <div class="row-links"><a href="assets/docs/certificates/pec-procurement-contracts.png" aria-label="Document for Procurement &amp; Contract Management for Engineering Professionals" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
     </article>
 <article class="credential" data-category="training">
       <a class="thumb" aria-label="Preview Engineering Applications of Artificial Intelligence" href="assets/images/certificates/pec-engineering-ai.webp"><img width="128" height="90" alt="" loading="lazy" src="assets/images/certificates/pec-engineering-ai.webp"></a><div><div class="meta">Pakistan Engineering Council (PEC) </div>
       <h3>Engineering Applications of Artificial Intelligence</h3><p>Attended Aug 22, 2026</p>
-      <div class="row-links"><a href="assets/docs/certificates/pec-engineering-ai.png" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+      <div class="row-links"><a href="assets/docs/certificates/pec-engineering-ai.png" aria-label="Document for Engineering Applications of Artificial Intelligence" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
     </article>
 <article class="credential" data-category="internship">
       <a class="thumb" aria-label="Preview ISPR Summer Internship Programme 2025" href="assets/images/certificates/ispr-summer-internship-2025.webp"><img width="128" height="90" alt="" loading="lazy" src="assets/images/certificates/ispr-summer-internship-2025.webp"></a><div><div class="meta">Inter Services Public Relations (ISPR) </div>
       <h3>ISPR Summer Internship Programme 2025</h3><p>Jul 14 – Aug 22, 2025</p>
-      <div class="row-links"><a href="assets/docs/certificates/ispr-summer-internship-2025.jpg" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+      <div class="row-links"><a href="assets/docs/certificates/ispr-summer-internship-2025.jpg" aria-label="Document for ISPR Summer Internship Programme 2025" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
     </article>
 <article class="credential" data-category="internship">
       <a class="thumb" aria-label="Preview Web Development Internship" href="assets/images/certificates/ajk-it-board-web-development-internship.webp"><img width="128" height="90" alt="" loading="lazy" src="assets/images/certificates/ajk-it-board-web-development-internship.webp"></a><div><div class="meta">AJK Information Technology Board </div>
       <h3>Web Development Internship</h3><p>Letter dated Aug 12, 2025</p>
-      <div class="row-links"><a href="assets/docs/certificates/ajk-it-board-web-development-internship.jpeg" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
+      <div class="row-links"><a href="assets/docs/certificates/ajk-it-board-web-development-internship.jpeg" aria-label="Document for Web Development Internship" target="_blank" rel="noopener noreferrer">Document <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
     </article>
 <!-- STATIC_CERTIFICATES_END -->
       </div>
