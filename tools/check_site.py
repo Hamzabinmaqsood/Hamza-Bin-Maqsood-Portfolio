@@ -1,57 +1,79 @@
-"""Check the built page and its local links with the Python standard library."""
+"""Verify the homepage and every visible project after building the site."""
+from collections import Counter
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
-from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, path):
         super().__init__()
+        self.path = path
         self.ids = set()
         self.links = []
         self.counts = Counter()
+        self.cards = []
+        self.feed(path.read_text(encoding="utf8"))
+        self.close()
 
     def handle_starttag(self, tag, attrs):
         el = dict(attrs)
         if 'id' in el:
             if el['id'] in self.ids:
-                raise ValueError('Duplicate id ' + el['id'])
+                raise ValueError(f'{self.path}: duplicate id {el["id"]}')
             self.ids.add(el['id'])
         for key in ('src', 'href'):
             if el.get(key):
                 self.links.append(el[key])
-        if tag == 'article':
-            self.counts.update(el.get('class', '').split())
+        self.counts.update(el.get('class', '').split())
+        if 'case-link' in el.get('class', '').split():
+            self.cards.append(el['href'])
         if tag == 'img' and 'alt' not in el:
             raise ValueError('Missing image alternative')
         if tag == 'h1':
             self.counts['h1'] += 1
 
-    def verify(self):
+    def verify(self, pages):
         if self.counts['h1'] != 1:
-            raise ValueError('The page needs one main heading')
+            raise ValueError(f'{self.path}: expected a single main heading')
         for link in self.links:
             url = urlsplit(link)
             if url.scheme in {'mailto', 'https'}:
                 continue
-            if link.startswith('#') and url.fragment in self.ids:
-                continue
-            if not url.scheme and not url.netloc and (ROOT / url.path).is_file():
-                continue
-            raise ValueError('Unresolved local link ' + link)
-        for name, cls in [('projects', 'project'), ('experience', 'job'), ('certificates', 'credential')]:
-            items = json.loads((ROOT / 'content' / (name+'.json')).read_text(encoding='utf8'))
-            if self.counts[cls] != sum(1 for x in items if x.get('visible', True)):
-                raise ValueError('Rebuild the page after editing ' + name)
+            target = (self.path.parent / url.path).resolve() if url.path else self.path
+            if target.is_dir():
+                target /= 'index.html'
+            if (url.scheme or url.netloc or not target.is_relative_to(ROOT) or not target.is_file()
+                    or (url.fragment and (target not in pages or url.fragment not in pages[target].ids))):
+                raise ValueError(f'{self.path}: unresolved local link {link}')
+
+
+def check():
+    index = Page(ROOT / 'index.html')
+    for name, cls in [('projects', 'project'), ('experience', 'job'), ('certificates', 'credential')]:
+        items = json.loads((ROOT / 'content' / (name+'.json')).read_text(encoding='utf8'))
+        if index.counts[cls] != sum(1 for x in items if x.get('visible', True)):
+            raise ValueError('Rebuild the page after editing ' + name)
+    if len(set(index.cards)) != index.counts['project'] or len(index.cards) != index.counts['project']:
+        raise ValueError('Expected one unique page per project')
+    pages = {index.path: index}
+    sitemap = (ROOT/'sitemap.xml').read_text(encoding='utf8')
+    for route in index.cards:
+        detail = Page(ROOT / route / 'index.html')
+        if route not in sitemap or 'case-title' not in detail.ids:
+            raise ValueError('Missing project title or sitemap entry for ' + route)
+        if detail.counts['slide'] != detail.counts['enlarge']:
+            raise ValueError('Missing full-size image for ' + route)
+        if detail.counts['slide'] > 1 and detail.counts['slide'] != detail.counts['pick']:
+            raise ValueError('Missing gallery controls for ' + route)
+        pages[detail.path] = detail
+    for page in pages.values():
+        page.verify(pages)
+    print(f'Checked {len(pages)} pages, local links, galleries and section counts.')
 
 
 if __name__ == '__main__':
-    page = Page()
-    page.feed((ROOT/'index.html').read_text(encoding='utf8'))
-    page.close()
-    page.verify()
-    print('Portfolio section counts, anchors and asset links are valid.')
+    check()

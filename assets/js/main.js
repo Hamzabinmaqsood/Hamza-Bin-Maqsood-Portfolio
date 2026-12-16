@@ -36,7 +36,7 @@
       menu.focus();
     }
   });
-  const links = Array.from(nav.querySelectorAll('a'));
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
   const sections = links.map(link => $(link.hash));
   function indicateSection() {
     let active = -1;
@@ -56,19 +56,20 @@
     timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: false
   });
   const clock = () => { $('#time').textContent = time.format(new Date()) + ' PKT'; };
-  clock();
-  setInterval(clock, 30000);
-  $('#year').textContent = String(new Date().getFullYear());
+  if ($('#time')) {
+    clock();
+    setInterval(clock, 30000);
+  }
+  if ($('#year')) $('#year').textContent = String(new Date().getFullYear());
 
   function select(button) {
     button.parentElement.querySelectorAll('button').forEach(b =>
       b.setAttribute('aria-pressed', String(button === b)));
   }
   function bindFilter(group, selector, status) {
+    if (!$(group)) return;
     const cards = Array.from(document.querySelectorAll(selector));
-    $(group).addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
+    function apply(button) {
       select(button);
       const value = button.dataset.filter;
       let visible = 0;
@@ -77,44 +78,31 @@
         if (!card.hidden) visible += 1;
       });
       if (status) $(status).textContent = visible + (group === '#filters' ? ' project' : ' credential') + (visible === 1 ? '' : 's');
+    }
+    $(group).addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      apply(button);
+      if (group === '#filters') {
+        const url = new URL(location.href);
+        if (button.dataset.filter === 'all') url.searchParams.delete('work');
+        else url.searchParams.set('work', button.dataset.filter);
+        history.replaceState(null, '', url);
+      }
     });
+    if (group === '#filters') {
+      const key = new URL(location.href).searchParams.get('work');
+      const button = [...$(group).querySelectorAll('button')].find(b => b.dataset.filter === key);
+      if (button) apply(button);
+    }
   }
   bindFilter('#filters', '.project', '#count');
   bindFilter('#certFilters', '.credential', '#certCount');
 
   const dialog = $('#viewer');
   const preview = $('#preview');
-  if (typeof dialog.showModal === 'function') {
-    let origin;
-    document.querySelectorAll('.project-notes').forEach(details => {
-      const card = details.closest('.project');
-      const stage = $('.stage', card);
-      const summary = $('summary', details);
-      summary.setAttribute('aria-haspopup', 'dialog');
-      if (stage) {
-        // The visible summary remains the keyboard entry point for this action.
-        stage.classList.add('expandable');
-        stage.addEventListener('click', () => summary.click());
-      }
-      summary.addEventListener('click', event => {
-        event.preventDefault();
-        $('#modalTitle').textContent = $('h3', details.closest('.project')).textContent;
-        // Move the live sample to preserve input state, listeners and unique IDs.
-        origin = details;
-        preview.replaceChildren($('.notes', details));
-        dialog.showModal();
-        dialog.scrollTop = 0;
-      });
-    });
-    dialog.addEventListener('close', () => {
-      const notes = $('.notes', preview);
-      if (origin && notes) {
-        notes.querySelectorAll('video').forEach(video => video.pause());
-        origin.append(notes);
-      }
-      origin = null;
-      preview.replaceChildren();
-    });
+  if (dialog && typeof dialog.showModal === 'function') {
+    dialog.addEventListener('close', () => preview.replaceChildren());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
@@ -199,7 +187,7 @@
 
   const copy = $('#copy');
   let reset;
-  copy.addEventListener('click', async () => {
+  copy?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('#email').textContent.trim());
       copy.textContent = 'Copied ✓';

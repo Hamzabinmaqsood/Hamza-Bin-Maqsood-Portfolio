@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <title>Green Pakistan 360 · Community reporting</title>
+  <rect width="1000" height="620" fill="#103d35"/>
+  <g fill="#effbea" font-family="Arial, sans-serif">
+    <path fill="#1b5648" d="M0 400C225 121 430 672 655 298Q782 143 1000 209V620H0Z"/>
+    <path fill="#286a54" d="M0 470Q124 341 369 478T749 375Q901 206 1000 304V620H0Z"/>
+    <path fill="#4f8c67" d="M0 546Q196 415 433 544T786 467Q904 368 1000 405V620H0Z"/>
+    <path fill="none" stroke="#cce8af" stroke-width="4" stroke-dasharray="9 10" d="M17 554Q145 422 353 517T761 376"/>
+    <g transform="translate(754,254)"><path fill="#d9eda9" d="M0 118C-23 84-94 15-94-40a94 94 0 0 1 188 0C94 15 23 84 0 118Z"/>
+    <path fill="#185241" d="M-44-21C-61-87 8-70 48-97 55-26 20-1-29-8L17-63Z"/></g>
+    <text x="65" y="83" font-family="monospace" font-size="24" letter-spacing="4">SAVE THE TREES</text>
+    <text x="60" y="208" font-size="91" letter-spacing="-5" font-weight="bold">Green<tspan x="60" dy="94">Pakistan 360</tspan></text>
+    <text x="65" y="373" font-size="30">Community reporting</text>
+  </g>
+</svg>

@@ -69,27 +69,26 @@ def project_filters(data):
         for k in labels if k == 'all' or k in all_keys)
 
 
+def slug(row):
+    key = row.get('slug') or re.sub('[^a-z0-9]+', '-', row['title'].lower()).strip('-')
+    if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', key):
+        raise ValueError('Invalid project slug for ' + row['title'])
+    return key
+
+
+def images(row):
+    return [(safe(g.get('image')), e(g.get('caption') or row['title']))
+            for g in row.get('gallery', []) if safe(g.get('image'))]
+
+
 def project(x, n):
     title = e(x['title'])
     cat = e(x.get('category') or 'Other')
     discipline = e(x.get('discipline'))
     style = e(x.get('style') or 'screen')
-    key = x.get('example')
-    demo = ''
-    if key in EXAMPLES:
-        demo = (ROOT / 'tools' / 'examples' / f'{key}.html').read_text(encoding='utf8')
-    gallery = [(safe(g.get('image')), e(g.get('caption') or x['title']))
-               for g in x.get('gallery', []) if safe(g.get('image'))]
+    gallery = images(x)
     surface = ''
-    if gallery:
-        shots = ''.join(f'<img src="{url}" alt="{caption}" loading="lazy" decoding="async">'
-                        for url, caption in gallery[:3 if style == 'mobile' else 1])
-        if style == 'field':
-            shots = '<div class="crop-label"><small>Field reports</small><span lang="ur" dir="rtl">فصل کی صحت</span><strong>Crop health</strong></div>' + shots
-        elif style == 'support':
-            shots += '<div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div>'
-        surface = f'<div class="stage scene-{style}"><div class="device">{shots}</div></div>'
-    elif style == 'press':
+    if style == 'press':
         surface = (ROOT / 'tools' / 'examples' / 'masthead.html').read_text(encoding='utf8')
     elif style == 'olu':
         surface = ('<div class="stage scene-olu" aria-hidden="true"><div>Olu<br><em>Olufote.</em>'
@@ -97,43 +96,189 @@ def project(x, n):
     elif style == 'green':
         surface = ('<div class="stage scene-green"><div class="land"><img src="assets/images/logos/leaf.svg" alt="">'
                    '<strong>Green Pakistan 360</strong><small>Save The Trees</small></div></div>')
-    elif demo:
-        surface, demo = demo, ''
-    details = ''.join(f'<p>{e(point)}</p>' for point in x.get('points', []))
-    if x.get('architecture'):
-        details += f'<p class="flow">{e(x["architecture"])}</p>'
-    if safe(x.get('video')):
-        details += f'<video controls preload="none" playsinline aria-label="{title} walkthrough" src="{safe(x["video"])}"></video>'
-    if demo:
-        details += '<h4>Interactive example</h4>' + demo
-    if gallery:
-        details += f'<div class="gallery gallery-{style}">'
-        for url, caption in gallery:
-            details += (f'<figure><a href="{url}" target="_blank" rel="noopener noreferrer">'
-                        f'<img loading="lazy" src="{url}" alt="{caption}">'
-                        f'<figcaption>{caption} {icon()}</figcaption></a></figure>')
-        if style == 'support':
-            details += ('<div class="change"><b>Angular 22</b><p>A shared header now shows the app count and a refresh control above the launcher.</p></div>')
-        details += '</div>' 
-    dest = 'Open portal' if x.get('access') else 'Visit website'
-    links = link(x.get('live'), dest, x['title']) + link(x.get('github'), 'Source code', x['title'])
-    more = ''
-    if details:
-        more = f"""<details class="project-notes"><summary aria-label="Case study for {title}">Case study {icon('plus')}</summary>
-          <div class="notes">{details}<div class="row-links">{links}</div></div>
-        </details>"""
-    access = f'<small class="access">{icon("lock")} Account access</small>' if x.get('access') else ''
+    elif gallery:
+        cover = gallery[:1]
+        if style == 'mobile' and len(gallery) >= 3:
+            cover = [gallery[1], gallery[0], gallery[2]]
+        shots = ''.join(f'<img src="{url}" alt="{caption}" loading="lazy" decoding="async">'
+                        for url, caption in cover)
+        if style == 'field':
+            shots = '<div class="crop-label"><small>Field reports</small><span lang="ur" dir="rtl">فصل کی صحت</span><strong>Crop health</strong></div>' + shots
+        elif style == 'support':
+            shots += '<div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div>'
+        surface = f'<div class="stage scene-{style}"><div class="device">{shots}</div></div>'
     label = cat + (f' · {discipline}' if discipline else '')
     return f"""<article aria-label="{title}" class="project" data-category="{cat}" data-discipline="{discipline}">
       {surface}
       <div class="project-copy">
-        <div class="meta"><span>{label}</span>{access}</div>
+        <div class="meta">{label}</div>
         <h3>{title}</h3>
         <p>{e(x.get('description'))}</p>
         {tags(x)}
-        <div class="row-links">{more}{links}</div>
+        <a class="case-link" href="projects/{slug(x)}/" aria-label="View project {title}">View project {icon('right')}</a>
       </div>
     </article>"""
+
+
+def image_strip(row):
+    shots = images(row)
+    if not shots:
+        return ''
+    slides, previews = [], []
+    for i, (url, caption) in enumerate(shots):
+        slides.append(f"""<figure class="slide" role="group" aria-label="{i+1} of {len(shots)}">
+          <a href="{url}" class="enlarge" aria-label="Enlarge image {i+1} · {caption}">
+            <img src="{url}" alt="{caption}" decoding="async" {'fetchpriority="high"' if not i else ''}>
+            <span>{icon('expand')}</span>
+          </a>
+          <figcaption>{caption}</figcaption>
+        </figure>""")
+        previews.append(f'<button class="pick" aria-label="Show image {i+1} · {caption}" aria-pressed="{str(i==0).lower()}"><img src="{url}" alt=""></button>')
+    controls = ''
+    if len(shots) > 1:
+        controls = f"""<div class="gallery-bar js">
+          <div class="previews">{''.join(previews)}</div>
+          <span class="counter" role="status" aria-atomic="true">1 / {len(shots)}</span>
+          <button class="circle earlier" aria-label="Previous image">{icon('right')}</button>
+          <button class="circle later" aria-label="Next image">{icon('right')}</button>
+        </div>"""
+    return f"""<section class="showcase" aria-label="Project gallery" aria-roledescription="carousel">
+        <div class="film" tabindex="0" aria-label="Project images">{''.join(slides)}</div>
+        {controls}
+      </section>"""
+
+
+def project_page(row, number, rows, source):
+    name = e(row['title'])
+    desc = e(row.get('description'))
+    cover = images(row)
+    title = f'{name} · Hamza Bin Maqsood'
+    path = f'projects/{slug(row)}/'
+    url = HOME+path
+    image = HOME+'assets/images/portfolio-card.jpg'
+    if cover and not cover[0][0].endswith('.svg'):
+        image = ('' if cover[0][0].startswith('https:') else HOME)+cover[0][0]
+    header = source[source.index('<body id="top">'):source.index('  <main id="main">')]
+    header = re.sub(r'<a ([^>]*?)href="#(top|projects|about|experience|certifications|contact)"',
+                    r'<a \1href="../../#\2"', header)
+    header = header.replace('href="../../#projects"', 'href="../../#projects" aria-current="location"')
+    resources = source[source.index('  <link rel="icon"'):source.index('</head>')]
+    resources = '\n'.join(line for line in resources.splitlines() if 'as="image"' not in line and 'certifications.' not in line)
+    actions = []
+    if safe(row.get('live')):
+        actions.append(link(row['live'], 'Open portal' if row.get('access') else 'Visit website'))
+    if safe(row.get('github')):
+        actions.append(link(row['github'], 'Source code'))
+    buttons = ''.join(a.replace('<a ', '<a class="pill '+('primary' if not i else 'outline')+'" ',1)
+                      for i, a in enumerate(actions))
+    media = ''
+    if safe(row.get('video')):
+        buttons += f'<a href="#video" class="pill outline">Walkthrough {icon("down")}</a>'
+        media = f'<video id="video" controls preload="none" playsinline aria-label="{name} walkthrough" src="{safe(row["video"])}"></video>'
+    example = row.get('example')
+    demo = ''
+    if example in EXAMPLES:
+        markup = (ROOT / 'tools' / 'examples' / f'{example}.html').read_text(encoding='utf8')
+        demo = f'<section id="example"><p class="eyebrow">Interactive example</p>{markup}</section>'
+        buttons += f'<a class="pill outline" href="#example">Try example {icon("down")}</a>'
+    access = f'<p class="login-note">{icon("lock")} The portal is for account holders.</p>' if row.get('access') else ''
+    fields = ' · '.join(e(row[k]) for k in ('category','discipline') if row.get(k))
+    points = ''.join(f'<p>{e(s)}</p>' for s in row.get('points', []))
+    steps = ''
+    if row.get('architecture'):
+        actions = ''.join(f'<li>{e(s.strip())}</li>' for s in row['architecture'].split('→'))
+        steps = f'<h3>Workflow</h3><ol class="steps">{actions}</ol>'
+    prev_row, next_row = rows[number-1], rows[(number+1) % len(rows)]
+    navigation = f"""<div class="neighbors" aria-label="Browse projects">
+        <a rel="prev" href="../{slug(prev_row)}/"><small>Previous project</small><strong>{icon("right")} {e(prev_row['title'])}</strong></a>
+        <a rel="next" href="../{slug(next_row)}/"><small>Next project</small><strong>{e(next_row['title'])} {icon("right")}</strong></a>
+      </div>""" if len(rows)>1 else ''
+    schema = {'@context':'https://schema.org', '@type':'CreativeWork','name':row['title'],'url':url,
+              'description':row.get('description'), 'author':{'@type':'Person','name':'Hamza Bin Maqsood','url':HOME},
+              'keywords':row.get('tags', [])}
+    data = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
+    content = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{image}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{data}</script>
+{resources}
+  <link rel="stylesheet" href="assets/css/project.css?v=1">
+  <script src="assets/js/gallery.js?v=1" defer></script>
+</head>
+{header}
+  <main id="main" class="case-page wrap">
+    <div class="breadcrumb">
+      <a href="../../#projects">{icon("right")} All projects</a>
+      <span>Project {number+1:02} / {len(rows):02}</span>
+    </div>
+    <section class="case-intro tone-{e(row.get('style'))}" aria-labelledby="case-title">
+      <div class="case-text">
+        <p class="eyebrow">{fields}</p>
+        <h1 id="case-title">{name}</h1>
+        <p class="case-summary">{desc}</p>
+        <h2>Skills &amp; tools</h2>
+        {tags(row)}
+        <div class="buttons">{buttons}</div>
+        {access}
+      </div>
+      {image_strip(row)}
+    </section>
+    <section class="case-body {'has-example' if demo else ''}">
+      <div class="story-copy">
+        <h2>What I <em>built.</em></h2>
+        {points}
+        {steps}
+      </div>
+      {demo}
+      {media}
+    </section>
+    {navigation}
+    <div class="case-end"><a href="../../#projects">All projects</a><a href="../../#contact">Discuss a project {icon()}</a></div>
+  </main>
+  <dialog id="lightbox" aria-label="Enlarged project images">
+    <div class="light-top"><span class="light-label" role="status"></span>
+      <a id="original" target="_blank" rel="noopener noreferrer" href="{cover[0][0] if cover else '../../'}">Full size {icon()}</a>
+      <button class="circle" aria-label="Close gallery">{icon("plus")}</button>
+    </div>
+    <div class="light-canvas"></div>
+    <div class="light-bottom">
+      <button class="circle earlier" aria-label="Previous image">{icon("right")}</button>
+      <span class="counter"></span>
+      <button class="circle later" aria-label="Next image">{icon("right")}</button>
+    </div>
+  </dialog>
+</body>
+</html>
+"""
+    content = re.sub(r'(href|src)="assets/', r'\1="../../assets/', content)
+    folder = ROOT / path
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'index.html').write_text(content, encoding='utf8')
+
+
+def build_project_pages(rows, html):
+    names = [slug(x) for x in rows]
+    if len(set(names)) != len(names):
+        raise ValueError('Each project needs a unique slug')
+    for i, row in enumerate(rows):
+        project_page(row, i, rows, html)
+    urls = [HOME] + [HOME+'projects/'+name+'/' for name in names]
+    entries = ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)
+    (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries+'</urlset>\n', encoding='utf8')
+
 
 
 def role(x):
@@ -223,6 +368,7 @@ def build():
         html, found = re.subn(pattern, lambda m: m[1]+e(site[key])+m[3], html, flags=re.S)
         if found != 1:
             raise ValueError('Missing profile slot ' + key)
+    build_project_pages(projects, html)
     INDEX.write_text(html, encoding='utf8')
     print(f'Built {len(projects)} projects and {len(certs)} credentials.')
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <title>Olu Olufote · The Wealth Pyramid</title>
+  <rect width="1000" height="620" fill="#f6ecd9"/>
+  <g fill="#143d33" font-family="Arial, sans-serif">
+    <path stroke="#ac9e84" d="M62 100H938M62 526H938"/>
+    <text x="60" y="70" font-size="22" letter-spacing="5">OLU OLUFOTE</text>
+    <text x="57" y="253" font-family="Georgia,serif" font-style="italic" font-size="92">The Wealth<tspan x="57" dy="102">Pyramid.</tspan></text>
+    <text x="62" y="455" font-size="28">A guided self-assessment</text>
+    <path fill="#b17d32" d="M744 132 693 223H795Z"/>
+    <path fill="#aac2a1" d="M685 237H803L844 314H644Z"/>
+    <path fill="#518c73" d="M636 328H852L895 405H593Z"/>
+    <path d="M585 419H903L946 496H542Z"/>
+    <text x="62" y="575" font-size="22" letter-spacing="2">VENTURES   /   FRAMEWORK   /   WRITING</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <title>Sample student register</title>
+  <rect width="1000" height="620" fill="#e5eff5"/>
+  <g fill="#152c44" font-family="Arial, sans-serif">
+    <rect x="57" y="55" width="886" height="510" rx="24" fill="white"/>
+    <text x="108" y="146" font-size="52" font-weight="bold" letter-spacing="-2">Student records</text>
+    <text x="873" y="141" font-family="monospace" text-anchor="end" font-size="21">SAMPLE DATA</text>
+    <rect x="102" y="188" width="795" height="68" fill="#e9f2f4" rx="10"/>
+    <g font-size="25" font-weight="bold"><text x="130" y="231">Student</text><text x="460" y="231">Course</text><text x="757" y="231">Year</text></g>
+    <path stroke="#baccd8" d="M106 345H893M106 432H893"/>
+    <g font-size="30"><text x="130" y="311">Amina K.</text><text x="460" y="311">Computing</text><text x="774" y="311">02</text>
+    <text x="130" y="398">Imran R.</text><text x="460" y="398">Design</text><text x="774" y="398">01</text>
+    <text x="130" y="485">Zoya S.</text><text x="460" y="485">Computing</text><text x="774" y="485">03</text></g>
+  </g>
+</svg>

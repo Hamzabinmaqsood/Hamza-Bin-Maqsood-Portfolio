@@ -30,7 +30,8 @@
         "image": "assets/images/projects/fastapi-pgvector-rag.png",
         "caption": "A sample answer with links to its sources"
       }
-    ]
+    ],
+    "slug": "documind"
   },
   {
     "example": "geo",
@@ -65,7 +66,8 @@
         "image": "assets/images/projects/lims.webp",
         "caption": "Kissan Ki Pehchan · Web dashboard header"
       }
-    ]
+    ],
+    "slug": "kissan-ki-pehchan"
   },
   {
     "title": "Olu Olufote",
@@ -85,7 +87,18 @@
       "CSS"
     ],
     "order": 3,
-    "visible": true
+    "visible": true,
+    "slug": "olu-olufote",
+    "gallery": [
+      {
+        "image": "assets/images/projects/olu-framework.svg",
+        "caption": "The Wealth Pyramid · Project illustration"
+      },
+      {
+        "image": "assets/images/projects/olu-paths.svg",
+        "caption": "Diagram · Finding the right starting point"
+      }
+    ]
   },
   {
     "example": "leads",
@@ -118,7 +131,8 @@
         "image": "assets/images/projects/n8n-discord-alert.png",
         "caption": "Example alert and draft response in Discord"
       }
-    ]
+    ],
+    "slug": "ai-lead-router"
   },
   {
     "title": "WhereWorks v3",
@@ -142,10 +156,15 @@
       {
         "image": "assets/images/projects/whereworks-dashboard.webp",
         "caption": "WhereWorks · Team activity, stock levels and customer types"
+      },
+      {
+        "image": "assets/images/projects/customers.webp",
+        "caption": "Dashboard detail · Customers by business type"
       }
     ],
     "order": 5,
-    "visible": true
+    "visible": true,
+    "slug": "whereworks"
   },
   {
     "title": "Green Pakistan 360",
@@ -166,7 +185,18 @@
       "PostGIS"
     ],
     "order": 6,
-    "visible": true
+    "visible": true,
+    "slug": "green-pakistan-360",
+    "gallery": [
+      {
+        "image": "assets/images/projects/green-report.svg",
+        "caption": "Save The Trees · Project illustration"
+      },
+      {
+        "image": "assets/images/projects/reporting.svg",
+        "caption": "Diagram · How a community report travels"
+      }
+    ]
   },
   {
     "example": "press",
@@ -190,7 +220,18 @@
     "order": 7,
     "discipline": "Full-stack",
     "style": "press",
-    "live": "https://azaditimes.com/"
+    "live": "https://azaditimes.com/",
+    "slug": "the-azadi-times",
+    "gallery": [
+      {
+        "image": "assets/images/projects/azadi-times.webp",
+        "caption": "The Azadi Times · Publication masthead"
+      },
+      {
+        "image": "assets/images/projects/publishing.svg",
+        "caption": "Diagram · From newsroom to reader"
+      }
+    ]
   },
   {
     "title": "Telenor Smart Teams",
@@ -213,10 +254,15 @@
       {
         "image": "assets/images/projects/smart-teams.webp",
         "caption": "Telenor Smart Teams · Sign-in page"
+      },
+      {
+        "image": "assets/images/projects/team-apis.svg",
+        "caption": "Diagram · Keeping 721 API processes compatible"
       }
     ],
     "order": 8,
-    "visible": true
+    "visible": true,
+    "slug": "telenor-smart-teams"
   },
   {
     "title": "Michael Lupolover",
@@ -237,10 +283,15 @@
       {
         "image": "assets/images/projects/michael.webp",
         "caption": "Michael Lupolover · Homepage"
+      },
+      {
+        "image": "assets/images/projects/site-map.svg",
+        "caption": "Diagram · How visitors explore the site"
       }
     ],
     "order": 9,
-    "visible": true
+    "visible": true,
+    "slug": "michael-lupolover"
   },
   {
     "title": "Support Portal",
@@ -252,7 +303,7 @@
     "description": "I upgraded the support workspace from Angular 8 to Angular 22 and updated the PHP services behind it.",
     "points": [
       "Support teams use one workspace to open the applications they manage. I modernized the dashboard and updated dependencies across the web interface and backend.",
-      "The earlier Angular 8 grid gave each application its own launch button. The Angular 22 workspace brings the application count and refresh action into a common header. I kept API responses compatible throughout the upgrade."
+      "The Angular 8 grid gave each application its own launch button. The Angular 22 workspace brings the application count and refresh action into a common header. I kept API responses compatible throughout the upgrade."
     ],
     "tags": [
       "Angular 22",
@@ -263,10 +314,15 @@
       {
         "image": "assets/images/projects/support-8.webp",
         "caption": "Angular 8 · Previous application grid"
+      },
+      {
+        "image": "assets/images/projects/support-upgrade.svg",
+        "caption": "Diagram · Modernizing the support dashboard"
       }
     ],
     "order": 10,
-    "visible": true
+    "visible": true,
+    "slug": "support-portal"
   },
   {
     "example": "travel",
@@ -290,18 +346,19 @@
     "style": "mobile",
     "gallery": [
       {
-        "image": "assets/images/projects/tourista-explore.webp",
-        "caption": "Browse travel services"
-      },
-      {
         "image": "assets/images/projects/tourista-home.webp",
         "caption": "Discover destinations"
+      },
+      {
+        "image": "assets/images/projects/tourista-explore.webp",
+        "caption": "Browse travel services"
       },
       {
         "image": "assets/images/projects/tourista-plan.webp",
         "caption": "Plan a trip with AI suggestions"
       }
-    ]
+    ],
+    "slug": "tourista"
   },
   {
     "example": "students",
@@ -324,7 +381,18 @@
     "architecture": "Bootstrap form → Flask route → Validation → SQLite",
     "order": 12,
     "discipline": "Full-stack",
-    "style": "students"
+    "style": "students",
+    "slug": "student-records",
+    "gallery": [
+      {
+        "image": "assets/images/projects/student-register.svg",
+        "caption": "Student register · Sample data"
+      },
+      {
+        "image": "assets/images/projects/records-flow.svg",
+        "caption": "Diagram · How a record is saved"
+      }
+    ]
   },
   {
     "example": "farm",

@@ -117,19 +117,13 @@
 @media (max-width:1195px) {
   #projects .section-top { align-items:start; flex-direction:column }
   .project-copy { padding-inline:13px }
-  .project-copy>.row-links { font-size:13px; column-gap:12px }
-  .project>.demo { min-height:267px }
 }
 @media (max-width:980px) {
   .work-grid { gap:16px }
   .project { padding:7px }
   .project-copy { padding-inline:10px }
   .project-copy .meta { font-size:10px }
-  .meta .access { font-size:11px }
   .portrait figcaption { letter-spacing:0; padding-inline:4px }
-  .project-copy>.row-links>a:first-of-type { padding-inline:9px }
-  .project>.demo { padding:10px 3%; min-height:258px }
-  .gallery-support { grid-template-columns:1fr }
 }
 @media (max-width:760px) {
   .hero-bg::before { inset:43% 0 0; mask-image:linear-gradient(transparent,#000 40%); background-position:50% 80%; background-size:cover }
@@ -139,17 +133,12 @@
   .job-head img { width:48px; height:48px; padding:4px; border-radius:10px }
   .job-head strong { font-size:14px }
   .project-copy { padding:19px 12px 10px }
-  .project-copy>.row-links { margin-top:15px }
   .stage { border-radius:14px }
   .filters { align-content:center }
   #filters button { padding-inline:10px; font-size:13px }
   .filters button span { font-size:10px }
   #filters { gap:3px }
-  .gallery-mobile { grid-template-columns:1fr }
-  .gallery-mobile figcaption { text-align:center }
-  .notes .flow { font-size:13px }
-  .stage,.project>.demo { aspect-ratio:1.65 }
-  .project>.demo { min-height:264px }
+  .stage { aspect-ratio:1.65 }
   .scene-field .device img { border-width:2px }
   .crop-label small,.land small,.scene-olu small { font-size:2.5cqw }
   .scene-support .upgrade { font-size:3.1cqw }
@@ -160,16 +149,12 @@
   .intro .networks { margin-top:14px }
   .project-copy .meta { letter-spacing:.05em }
   .project-copy>p { font-size:15px }
-  .project-copy>.row-links>details { margin-right:0 }
-  .project-copy>.row-links { justify-content:space-between; gap:6px 10px }
   #filters button { padding:10px 9px }
   .job h3 { font-size:20px }
 }
 @media (max-width:390px) {
   .intro h1 { font-size:12.6vw }
-  .project>.demo { min-height:278px; aspect-ratio:auto }
   .project-copy { padding-inline:7px }
-  .project-copy>.row-links { font-size:12px }
   .filters button span { display:none }
   .job-head img { width:41px; height:41px }
   .job h3 { font-size:19px }
@@ -179,4 +164,21 @@
   .hero .intro { max-width:65% }
   .hero-bg { overflow:visible }
   .stage { max-width:260px }
+}
+/* Wide screens fit three readable cards. Keep pairs for two- and four-project sets. */
+@media screen and (min-width:1160px) {
+  .work-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:23px }
+  .work-grid:not(:has(.project:nth-child(3 of :not([hidden])))),
+  .work-grid:has(.project:nth-child(4 of :not([hidden]))):not(:has(.project:nth-child(5 of :not([hidden])))) {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .project-copy { padding:19px 13px 10px }
+  .project-copy h3 { font-size:clamp(22px,1.91vw,27px); line-height:1.18 }
+  .project-copy>p { font-size:15px; margin-block:11px 16px }
+  .project-copy .tags { gap:5px }
+  .project-copy .tags li { font-size:11.5px; padding-inline:7px }
+  .project-copy .case-link { padding-top:11px; margin-top:16px }
+}
+@media (max-width:390px) {
+  .case-link { font-size:13px }
 }

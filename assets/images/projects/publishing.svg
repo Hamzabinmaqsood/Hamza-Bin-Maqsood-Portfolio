@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <title>From newsroom to reader</title>
+  <rect width="1000" height="620" fill="#f9e7e3"/>
+  <g fill="#8f1f2a" font-family="Arial, sans-serif">
+    <text x="64" y="79" font-size="21" font-family="monospace" letter-spacing="4">PROJECT DIAGRAM</text>
+    <text x="62" y="151" font-weight="bold" font-size="44" letter-spacing="-1.6">From newsroom to reader</text>
+    <path stroke="#8f1f2a" stroke-opacity=".25" stroke-width="3" stroke-dasharray="7 7" d="M105 260V510"/>
+    <circle cx="105" cy="245" r="38" fill="#8f1f2a"/>
+    <text x="105" y="255" text-anchor="middle" font-size="28" fill="white">01</text>
+    <rect x="174" y="195" width="763" height="100" rx="16" fill="white" opacity=".9"/>
+    <text x="204" y="238" font-size="30" font-weight="bold">Publish</text>
+    <text x="204" y="273" font-size="27" fill="#32454c">An editor updates an article.</text>
+    <circle cx="105" cy="371" r="38" fill="#8f1f2a"/>
+    <text x="105" y="381" text-anchor="middle" font-size="28" fill="white">02</text>
+    <rect x="174" y="321" width="763" height="100" rx="16" fill="white" opacity=".9"/>
+    <text x="204" y="364" font-size="30" font-weight="bold">Refresh</text>
+    <text x="204" y="399" font-size="27" fill="#32454c">A PHP hook identifies the changed pages.</text>
+    <circle cx="105" cy="497" r="38" fill="#8f1f2a"/>
+    <text x="105" y="507" text-anchor="middle" font-size="28" fill="white">03</text>
+    <rect x="174" y="447" width="763" height="100" rx="16" fill="white" opacity=".9"/>
+    <text x="204" y="490" font-size="30" font-weight="bold">Read</text>
+    <text x="204" y="525" font-size="27" fill="#32454c">Next.js serves the new version.</text>
+
+  </g>
+</svg>

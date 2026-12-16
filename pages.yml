@@ -71,6 +71,7 @@ content:
     list: true
     fields:
       - {name: title, label: Project name, type: string, required: true}
+      - {name: slug, label: Permanent URL slug, type: string, description: "Use lowercase letters, numbers and hyphens."}
       - name: category
         label: Category
         type: select

@@ -25,22 +25,24 @@
   <meta name="twitter:description" content="Hamza Bin Maqsood builds AI tools and full-stack applications with PHP, Python, React and Angular. Explore document search, bilingual crop reports and web platforms.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/#person", "name": "Hamza Bin Maqsood", "url": "https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/", "image": "https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/assets/images/hamza-portrait.webp", "jobTitle": "AI Engineer & Full-Stack Developer", "description": "Hamza Bin Maqsood builds AI tools and full-stack applications with PHP, Python, React and Angular. Explore document search, bilingual crop reports and web platforms.", "knowsAbout": ["PHP", "Python", "React", "Angular", "FastAPI", "Django", "RAG", "n8n"], "sameAs": ["https://github.com/Hamzabinmaqsood", "https://www.linkedin.com/in/hamza-bin-maqsood-42336425b"]}</script>
 <!-- STATIC_METADATA_END -->
-  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/hamza-icon.png">
-  <link rel="apple-touch-icon" sizes="96x96" href="assets/images/hamza-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/hamza-round.png">
+  <link rel="apple-touch-icon" sizes="96x96" href="assets/images/hamza-round.png">
   <link rel="preload" href="assets/fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" as="image" href="assets/images/hamza-portrait.webp" fetchpriority="high">
   <script>try{if(localStorage.getItem('hm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="assets/css/main.css?v=7">
+  <link rel="stylesheet" href="assets/css/main.css?v=8">
   <link rel="stylesheet" href="assets/css/certifications.css?v=5">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=7">
-  <script src="assets/js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/css/responsive.css?v=8">
+  <script src="assets/js/main.js?v=8" defer></script>
   <script src="assets/js/certifications.js?v=5" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM13 3v5h5M9 12h6m-6 4h4"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
@@ -112,119 +114,61 @@
 <article aria-label="DocuMind" class="project" data-category="Personal" data-discipline="AI engineering">
       <div class="stage scene-docs"><div class="device"><img src="assets/images/projects/documind.webp" alt="DocuMind · Document search interface" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Personal · AI engineering</span></div>
+        <div class="meta">Personal · AI engineering</div>
         <h3>DocuMind</h3>
         <p>Ask a question about a document and check the passage behind the answer. If the text doesn’t cover the question, DocuMind says so.</p>
         <ul class="tags"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>Gemini</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for DocuMind">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>I built a document search tool for people who need to check a policy before replying. The app takes PDF, Markdown and text files and breaks the content into overlapping passages.</p><p>Gemini turns each passage into a vector. PostgreSQL and pgvector find the passages most similar to the question. The API returns filenames, passage numbers, excerpts and similarity scores.</p><p>Try both questions below. The fictional returns policy specifies a deadline but leaves shipping costs open.</p><p class="flow">Upload → Text passages → Vector search → Answer with sources</p><h4>Interactive example</h4><div class="demo docs" data-demo="docs">
-  <div class="panel">
-    <div class="panel-head"><span class="appmark">D</span> DocuMind <small>Sample policy</small></div>
-    <div class="tabs js" role="group" aria-label="Choose a sample question">
-      <button data-question="window" aria-pressed="true">Return window</button>
-      <button data-question="shipping" aria-pressed="false">Shipping fees</button>
-    </div>
-    <div aria-live="polite">
-      <p class="question">Can I return an unused item on day 10?</p>
-      <p class="answer">Yes. You have 14 days from delivery.</p>
-      <blockquote>“Return unused items within 14 days of delivery.”<cite>Returns policy · Section 2</cite></blockquote>
-    </div>
-  </div>
-</div>
-<div class="gallery gallery-docs"><figure><a href="assets/images/projects/documind.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/documind.webp" alt="DocuMind · Document search interface"><figcaption>DocuMind · Document search interface <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/fastapi-pgvector-rag.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/fastapi-pgvector-rag.png" alt="A sample answer with links to its sources"><figcaption>A sample answer with links to its sources <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag" aria-label="Source code for DocuMind" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag" aria-label="Source code for DocuMind" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/documind/" aria-label="View project DocuMind">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="LIMS · Kissan Ki Pehchan" class="project" data-category="SyntecX" data-discipline="Backend">
       <div class="stage scene-field"><div class="device"><div class="crop-label"><small>Field reports</small><span lang="ur" dir="rtl">فصل کی صحت</span><strong>Crop health</strong></div><img src="assets/images/projects/kissan.webp" alt="Weather and field tools in the Urdu mobile app" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>SyntecX · Backend</span><small class="access"><svg aria-hidden="true"><use href="#lock"/></svg> Account access</small></div>
+        <div class="meta">SyntecX · Backend</div>
         <h3>LIMS · Kissan Ki Pehchan</h3>
         <p>I rebuilt the agriculture API and created weekly crop reports that combine satellite imagery, forecasts and field alerts in English and Urdu.</p>
         <ul class="tags"><li>FastAPI</li><li>PostGIS</li><li>ReportLab</li><li>Python</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for LIMS · Kissan Ki Pehchan">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>At syntecX, I rebuilt a Django agriculture backend as an asynchronous FastAPI service backed by PostgreSQL and PostGIS. The migration included data checks and login compatibility. The test suite passed 328 tests.</p><p>The reporting service combines Sentinel Hub vegetation indices with OpenWeatherMap forecasts. Rules turn these inputs into alerts for each weekly report.</p><p>I used ReportLab to lay out the PDF in English and Urdu, including right-to-left Nastaliq text. The chart here uses fictional measurements to illustrate the two languages.</p><p class="flow">Field boundary → Satellite &amp; weather data → Rules → Bilingual PDF</p><h4>Interactive example</h4><div class="demo geo" data-demo="geo">
-  <div class="panel">
-    <div class="panel-head"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17C0 7 14 7 20 3c1 13-6 19-15 14ZM3 21l12-11"/></svg></span> Field report <small>Sample data</small></div>
-    <div class="tabs js" role="group" aria-label="Report language">
-      <button data-lang="en" aria-pressed="true">English</button>
-      <button data-lang="ur" aria-pressed="false" lang="ur" dir="rtl">اردو</button>
-    </div>
-    <div class="report" aria-live="polite" lang="en" dir="ltr">
-      <div class="reading"><span>Vegetation index</span><b dir="ltr">0.72</b></div>
-      <svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Illustrative vegetation index rising from 0.52 to 0.72 over six weeks">
-        <defs><linearGradient id="vegetation" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c9166" stop-opacity=".28"/><stop offset="1" stop-color="#1c9166" stop-opacity=".01"/></linearGradient></defs>
-        <path d="M4 12H296M4 33H296M4 54H296" stroke="#dde5e0" stroke-dasharray="3 4" fill="none"/>
-        <path d="M4 52 62 39 120 43 178 20 236 24 295 8V63H4Z" fill="url(#vegetation)"/>
-        <path d="M4 52 62 39 120 43 178 20 236 24 295 8" stroke="#087751" stroke-width="2.6" fill="none"/>
-        <circle cx="295" cy="8" r="4" fill="#087751"/>
-      </svg>
-      <p>Crop health improved over six weeks.</p>
-    </div>
-  </div>
-</div>
-<div class="gallery gallery-field"><figure><a href="assets/images/projects/kissan.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/kissan.webp" alt="Weather and field tools in the Urdu mobile app"><figcaption>Weather and field tools in the Urdu mobile app <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/lims.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/lims.webp" alt="Kissan Ki Pehchan · Web dashboard header"><figcaption>Kissan Ki Pehchan · Web dashboard header <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://farmerapp.limspakistan.org/" aria-label="Open portal for LIMS · Kissan Ki Pehchan" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Hamzabinmaqsood/lims-fastapi" aria-label="Source code for LIMS · Kissan Ki Pehchan" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://farmerapp.limspakistan.org/" aria-label="Open portal for LIMS · Kissan Ki Pehchan" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Hamzabinmaqsood/lims-fastapi" aria-label="Source code for LIMS · Kissan Ki Pehchan" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/kissan-ki-pehchan/" aria-label="View project LIMS · Kissan Ki Pehchan">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Olu Olufote" class="project" data-category="Freelance" data-discipline="Full-stack">
       <div class="stage scene-olu" aria-hidden="true"><div>Olu<br><em>Olufote.</em><small>The Wealth Pyramid</small></div><div class="pyramid"><i></i><i></i><i></i><i></i></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Freelance · Full-stack</span></div>
+        <div class="meta">Freelance · Full-stack</div>
         <h3>Olu Olufote</h3>
         <p>A personal website that brings Olu’s ventures, writing and Wealth Pyramid framework together with a guided self-assessment.</p>
         <ul class="tags"><li>PHP</li><li>JavaScript</li><li>CSS</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Olu Olufote">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>I organized the site around the choices visitors make. Readers can explore a venture, learn how the framework works or use the assessment to find their starting point.</p><p>I connected the contact form to a PHP handler and built responsive layouts for mobile and desktop.</p><div class="row-links"><a href="https://olufote.com/" aria-label="Visit website for Olu Olufote" target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Hamzabinmaqsood/Olu-Olufote" aria-label="Source code for Olu Olufote" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://olufote.com/" aria-label="Visit website for Olu Olufote" target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Hamzabinmaqsood/Olu-Olufote" aria-label="Source code for Olu Olufote" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/olu-olufote/" aria-label="View project Olu Olufote">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="AI Lead Router" class="project" data-category="Personal" data-discipline="AI engineering">
       <div class="stage scene-leads"><div class="device"><img src="assets/images/projects/n8n-lead-agent.png" alt="Lead qualification workflow in n8n" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Personal · AI engineering</span></div>
+        <div class="meta">Personal · AI engineering</div>
         <h3>AI Lead Router</h3>
         <p>An n8n workflow scores new inquiries, logs them in Google Sheets and alerts the sales team in Discord with a draft reply.</p>
         <ul class="tags"><li>n8n</li><li>Gemini</li><li>Google Sheets</li><li>Docker</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for AI Lead Router">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>A webhook receives the original inquiry. Gemini returns a structured score, a short summary and a suggested response.</p><p>Every lead gets a row in Google Sheets. A configurable score threshold decides which inquiries also trigger an alert.</p><p>The workflow JSON and Docker Compose setup are in the repository. Move the cutoff in the example to see who would trigger an alert.</p><p class="flow">Webhook → Gemini → Google Sheets → Conditional Discord alert</p><h4>Interactive example</h4><div class="demo leads" data-demo="leads">
-  <div class="panel">
-    <div class="panel-head"><span class="appmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6v6a6 6 0 0 0 6 6h4M6 12a6 6 0 0 1 6-6h4"/><circle cx="6" cy="4" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg></span> Sales inbox <small>Sample leads</small></div>
-    <div class="slider js">
-      <label>Alert cutoff <input type="range" min="1" max="10" value="7" aria-label="Minimum lead score for a Discord alert"></label>
-      <output>7/10</output>
-    </div>
-    <div class="lead-row"><span>Approved budget</span><b>9/10</b><strong class="hot" data-score="9">Alert</strong></div>
-    <div class="lead-row"><span>Early research</span><b>4/10</b><strong data-score="4">Log only</strong></div>
-    <p class="footnote" aria-live="polite">2 leads logged · 1 Discord alert</p>
-  </div>
-</div>
-<div class="gallery gallery-leads"><figure><a href="assets/images/projects/n8n-lead-agent.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/n8n-lead-agent.png" alt="Lead qualification workflow in n8n"><figcaption>Lead qualification workflow in n8n <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/n8n-discord-alert.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/n8n-discord-alert.png" alt="Example alert and draft response in Discord"><figcaption>Example alert and draft response in Discord <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/n8n-lead-agent" aria-label="Source code for AI Lead Router" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/n8n-lead-agent" aria-label="Source code for AI Lead Router" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/ai-lead-router/" aria-label="View project AI Lead Router">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="WhereWorks v3" class="project" data-category="SyntecX" data-discipline="Full-stack">
       <div class="stage scene-dashboard"><div class="device"><img src="assets/images/projects/whereworks-dashboard.webp" alt="WhereWorks · Team activity, stock levels and customer types" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>SyntecX · Full-stack</span><small class="access"><svg aria-hidden="true"><use href="#lock"/></svg> Account access</small></div>
+        <div class="meta">SyntecX · Full-stack</div>
         <h3>WhereWorks v3</h3>
         <p>I upgraded the backend behind a field operations dashboard, checking compatibility across 746 API processes.</p>
         <ul class="tags"><li>PHP</li><li>REST APIs</li><li>Postman</li><li>Newman</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for WhereWorks v3">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>Managers use WhereWorks to follow team activity, customer visits and orders. The dashboard and mobile clients needed to keep working throughout a backend upgrade.</p><p>I updated backend dependencies and compared API responses against existing contracts. Automated Postman and Newman checks helped flag changes before they reached users.</p><div class="gallery gallery-dashboard"><figure><a href="assets/images/projects/whereworks-dashboard.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/whereworks-dashboard.webp" alt="WhereWorks · Team activity, stock levels and customer types"><figcaption>WhereWorks · Team activity, stock levels and customer types <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://app.where.works/" aria-label="Open portal for WhereWorks v3" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://app.where.works/" aria-label="Open portal for WhereWorks v3" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/whereworks/" aria-label="View project WhereWorks v3">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Green Pakistan 360" class="project" data-category="Volunteer" data-discipline="Full-stack">
       <div class="stage scene-green"><div class="land"><img src="assets/images/logos/leaf.svg" alt=""><strong>Green Pakistan 360</strong><small>Save The Trees</small></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Volunteer · Full-stack</span></div>
+        <div class="meta">Volunteer · Full-stack</div>
         <h3>Green Pakistan 360</h3>
         <p>I’m volunteering with Save The Trees on a mobile app for reporting environmental issues and documenting tree planting.</p>
         <ul class="tags"><li>Flutter</li><li>Django REST</li><li>PostGIS</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Green Pakistan 360">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>A resident can attach a photo and a map location to a report. Nearby reports help the community see what has already been raised.</p><p>I’m connecting the Flutter app to a Django REST backend with PostGIS. The work includes tracking status changes, notifying residents and recording tree planting submissions for review.</p><p>The project is in development. The public repository contains the citizen app under its earlier name, EnviroHub.</p><p class="flow">Photo and location → Community report → Team follow-up → Status update</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/envirohub_citizen" aria-label="Source code for Green Pakistan 360" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/envirohub_citizen" aria-label="Source code for Green Pakistan 360" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/green-pakistan-360/" aria-label="View project Green Pakistan 360">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="The Azadi Times" class="project" data-category="Freelance" data-discipline="Full-stack">
@@ -238,120 +182,61 @@
 </div>
 
       <div class="project-copy">
-        <div class="meta"><span>Freelance · Full-stack</span></div>
+        <div class="meta">Freelance · Full-stack</div>
         <h3>The Azadi Times</h3>
         <p>I connected a Next.js news site to a PHP publishing service so editors can update stories without rebuilding the whole site.</p>
         <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PHP</li><li>REST API</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for The Azadi Times">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>I built the reader experience around articles, authors, categories and archives. Editors kept their publishing workflow and existing article URLs.</p><p>A PHP hook tells Next.js which pages need a refresh when a story changes. The integration also handles reader accounts, comments and membership access.</p><p>The sample headline demonstrates how an editorial change reaches the reader. It runs locally.</p><p class="flow">Editor publishes → PHP hook → Next.js refresh → Updated article</p><h4>Interactive example</h4><div class="demo press" data-demo="press">
-  <div class="panel">
-    <div class="panel-head">Editorial desk <small>Example article</small></div>
-    <div class="revision"><div><small>Latest draft</small><strong>Library now open on Sundays</strong></div>
-      <button class="mini js">Preview update</button>
-    </div>
-    <div class="news" aria-live="polite"><div class="mast"><img loading="lazy" src="assets/images/projects/azadi-times.webp" width="657" height="120" alt="The Azadi Times"></div>
-      <div class="story">
-        <div><small>Local news</small><strong>Library extends opening hours</strong></div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="row-links"><a href="https://azaditimes.com/" aria-label="Visit website for The Azadi Times" target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Hamzabinmaqsood/The-Azadi-Times" aria-label="Source code for The Azadi Times" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://azaditimes.com/" aria-label="Visit website for The Azadi Times" target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Hamzabinmaqsood/The-Azadi-Times" aria-label="Source code for The Azadi Times" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/the-azadi-times/" aria-label="View project The Azadi Times">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Telenor Smart Teams" class="project" data-category="SyntecX" data-discipline="Backend">
       <div class="stage scene-teams"><div class="device"><img src="assets/images/projects/smart-teams.webp" alt="Telenor Smart Teams · Sign-in page" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>SyntecX · Backend</span><small class="access"><svg aria-hidden="true"><use href="#lock"/></svg> Account access</small></div>
+        <div class="meta">SyntecX · Backend</div>
         <h3>Telenor Smart Teams</h3>
         <p>I modernized the backend for a field team platform and checked 721 API processes used by its web and mobile clients.</p>
         <ul class="tags"><li>PHP</li><li>REST APIs</li><li>Newman</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Telenor Smart Teams">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>The platform connects people, locations, visits and daily reporting. Small changes to a response can affect several client screens.</p><p>I upgraded services and dependencies while maintaining compatibility with earlier responses. I ran automated regression checks with Postman and Newman.</p><div class="gallery gallery-teams"><figure><a href="assets/images/projects/smart-teams.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/smart-teams.webp" alt="Telenor Smart Teams · Sign-in page"><figcaption>Telenor Smart Teams · Sign-in page <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://www.telenorsmartteams.com/dist/#/accounts" aria-label="Open portal for Telenor Smart Teams" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://www.telenorsmartteams.com/dist/#/accounts" aria-label="Open portal for Telenor Smart Teams" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/telenor-smart-teams/" aria-label="View project Telenor Smart Teams">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Michael Lupolover" class="project" data-category="Freelance" data-discipline="Full-stack">
       <div class="stage scene-michael"><div class="device"><img src="assets/images/projects/michael.webp" alt="Michael Lupolover · Homepage" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Freelance · Full-stack</span></div>
+        <div class="meta">Freelance · Full-stack</div>
         <h3>Michael Lupolover</h3>
         <p>A professional site connecting Michael’s three businesses, legal background and published insights with a single point of contact.</p>
         <ul class="tags"><li>Responsive web</li><li>Contact form</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Michael Lupolover">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>I separated the business profiles from the legal biography so visitors can get to the relevant part of Michael’s work from the homepage.</p><p>The site brings business details, articles and contact options together in a responsive layout. Visitors can move between sections without losing the main navigation.</p><div class="gallery gallery-michael"><figure><a href="assets/images/projects/michael.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/michael.webp" alt="Michael Lupolover · Homepage"><figcaption>Michael Lupolover · Homepage <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://michaellupolover.com/" aria-label="Visit website for Michael Lupolover" target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://michaellupolover.com/" aria-label="Visit website for Michael Lupolover" target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/michael-lupolover/" aria-label="View project Michael Lupolover">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Support Portal" class="project" data-category="SyntecX" data-discipline="Full-stack">
       <div class="stage scene-support"><div class="device"><img src="assets/images/projects/support-8.webp" alt="Angular 8 · Previous application grid" loading="lazy" decoding="async"><div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div></div></div>
       <div class="project-copy">
-        <div class="meta"><span>SyntecX · Full-stack</span><small class="access"><svg aria-hidden="true"><use href="#lock"/></svg> Account access</small></div>
+        <div class="meta">SyntecX · Full-stack</div>
         <h3>Support Portal</h3>
         <p>I upgraded the support workspace from Angular 8 to Angular 22 and updated the PHP services behind it.</p>
         <ul class="tags"><li>Angular 22</li><li>PHP</li><li>Slim 4</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Support Portal">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>Support teams use one workspace to open the applications they manage. I modernized the dashboard and updated dependencies across the web interface and backend.</p><p>The earlier Angular 8 grid gave each application its own launch button. The Angular 22 workspace brings the application count and refresh action into a common header. I kept API responses compatible throughout the upgrade.</p><div class="gallery gallery-support"><figure><a href="assets/images/projects/support-8.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/support-8.webp" alt="Angular 8 · Previous application grid"><figcaption>Angular 8 · Previous application grid <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><div class="change"><b>Angular 22</b><p>A shared header now shows the app count and a refresh control above the launcher.</p></div></div><div class="row-links"><a href="https://support.syntracx.com/dist/#/support/dashboard" aria-label="Open portal for Support Portal" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://support.syntracx.com/dist/#/support/dashboard" aria-label="Open portal for Support Portal" target="_blank" rel="noopener noreferrer">Open portal <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/support-portal/" aria-label="View project Support Portal">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Tourista" class="project" data-category="Personal" data-discipline="Full-stack">
       <div class="stage scene-mobile"><div class="device"><img src="assets/images/projects/tourista-explore.webp" alt="Browse travel services" loading="lazy" decoding="async"><img src="assets/images/projects/tourista-home.webp" alt="Discover destinations" loading="lazy" decoding="async"><img src="assets/images/projects/tourista-plan.webp" alt="Plan a trip with AI suggestions" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Personal · Full-stack</span></div>
+        <div class="meta">Personal · Full-stack</div>
         <h3>Tourista</h3>
         <p>I connected React Native screens to a Django REST backend for my final-year travel app. Travelers can organize itineraries and get AI-based trip recommendations.</p>
         <ul class="tags"><li>Python</li><li>Django REST</li><li>React Native</li><li>OpenRouteService</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Tourista">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>I built authentication, user profiles and itinerary management, then connected the mobile interface to those endpoints.</p><p>I integrated OpenRouteService and AI-based recommendation logic for travel planning. I also designed the relational schema and optimized database queries.</p><h4>Interactive example</h4><div class="demo travel" data-demo="travel">
-  <div class="panel">
-    <div class="panel-head"><span class="appmark">T</span> Tourista <small>Sample itinerary</small></div>
-    <div class="landscape">
-      <svg viewBox="0 0 320 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <rect width="320" height="96" fill="#ffe7cf"/><circle cx="247" cy="37" r="24" fill="#ffa570"/>
-        <path fill="#d9acb0" d="M0 65 48 29 88 59 156 9 215 66 271 40 320 57V96H0Z"/>
-        <path fill="#fff8ed" d="M119 36 156 9 184 36 162 26 154 31 144 25Z"/>
-        <path fill="#927599" d="M0 48 64 76 98 48 179 77 241 55 281 70 320 42V96H0Z"/>
-        <path fill="#423d67" d="M0 70 48 64 114 90 184 81 229 73 265 84 320 72V96H0Z"/>
-      </svg>
-    </div>
-    <div class="tabs js" role="group" aria-label="Sample itinerary day">
-      <button data-day="1" aria-pressed="true">Day 1</button>
-      <button data-day="2" aria-pressed="false">Day 2</button>
-    </div>
-    <div class="route" aria-live="polite"><strong>Islamabad</strong><p>Faisal Mosque → Daman-e-Koh</p></div>
-  </div>
-</div>
-<div class="gallery gallery-mobile"><figure><a href="assets/images/projects/tourista-explore.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/tourista-explore.webp" alt="Browse travel services"><figcaption>Browse travel services <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/tourista-home.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/tourista-home.webp" alt="Discover destinations"><figcaption>Discover destinations <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure><figure><a href="assets/images/projects/tourista-plan.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/images/projects/tourista-plan.webp" alt="Plan a trip with AI suggestions"><figcaption>Plan a trip with AI suggestions <svg aria-hidden="true"><use href="#out"/></svg></figcaption></a></figure></div><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/Tourista-FullStack" aria-label="Source code for Tourista" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/Tourista-FullStack" aria-label="Source code for Tourista" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/tourista/" aria-label="View project Tourista">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <article aria-label="Student records" class="project" data-category="Personal" data-discipline="Full-stack">
-      <div class="demo students" data-demo="students">
-  <div class="panel">
-    <div class="panel-head"><span class="appmark">S</span> Student records <small>Sample data</small></div>
-    <input class="js" type="search" maxlength="40" placeholder="Search by name or course" aria-label="Search sample records by name or course" autocomplete="off">
-    <table aria-label="Fictional student records">
-      <thead><tr><th>Student</th><th>Course</th><th>Year</th></tr></thead>
-      <tbody>
-        <tr><td>Amina K.</td><td>Computing</td><td>02</td></tr>
-        <tr><td>Imran R.</td><td>Design</td><td>01</td></tr>
-        <tr><td>Zoya S.</td><td>Computing</td><td>03</td></tr>
-      </tbody>
-    </table>
-    <div class="no-result" role="status"></div>
-  </div>
-</div>
-
+      <div class="stage scene-students"><div class="device"><img src="assets/images/projects/student-register.svg" alt="Student register · Sample data" loading="lazy" decoding="async"></div></div>
       <div class="project-copy">
-        <div class="meta"><span>Personal · Full-stack</span></div>
+        <div class="meta">Personal · Full-stack</div>
         <h3>Student records</h3>
         <p>A searchable register for school staff. One dashboard connects student forms to a Python backend that checks submissions and saves changes.</p>
         <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>Bootstrap</li></ul>
-        <div class="row-links"><details class="project-notes"><summary aria-label="Case study for Student records">Case study <svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="notes"><p>This full-stack Python project follows a student record from an HTML form to a persistent database entry.</p><p>Flask routes handle the add, edit and delete actions. SQLite holds the records and the dashboard provides a search view.</p><p>The example shows a small fictional register. Filtering it runs in this browser and does not connect to a student database.</p><p class="flow">Bootstrap form → Flask route → Validation → SQLite</p><div class="row-links"><a href="https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud" aria-label="Source code for Student records" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        </details><a href="https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud" aria-label="Source code for Student records" target="_blank" rel="noopener noreferrer">Source code <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+        <a class="case-link" href="projects/student-records/" aria-label="View project Student records">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
     </article>
 <!-- STATIC_PROJECTS_END -->
