@@ -43,6 +43,12 @@ jobs:
         with:
           path: .
 
+      # Allow the just-uploaded artifact to become visible to the deployment action.
+      - name: Verify the generated pages and allow the upload to propagate
+        run: |
+          python tools/check_site.py
+          sleep 10
+
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
