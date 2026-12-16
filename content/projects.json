@@ -124,7 +124,7 @@
     "title": "WhereWorks v3",
     "category": "SyntecX",
     "discipline": "Full-stack",
-    "style": "chart",
+    "style": "dashboard",
     "live": "https://app.where.works/",
     "access": true,
     "description": "I upgraded the backend behind a field operations dashboard, checking compatibility across 746 API processes.",
@@ -140,8 +140,8 @@
     ],
     "gallery": [
       {
-        "image": "assets/images/projects/customers.webp",
-        "caption": "WhereWorks · Customer types chart"
+        "image": "assets/images/projects/whereworks-dashboard.webp",
+        "caption": "WhereWorks · Team activity, stock levels and customer types"
       }
     ],
     "order": 5,

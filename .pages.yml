@@ -77,7 +77,7 @@ content:
         options:
           values: [SyntecX, Freelance, Personal, Volunteer]
       - {name: discipline, label: Discipline, type: select, options: {values: [AI engineering, Full-stack, Backend, Enterprise]}}
-      - {name: style, label: Cover style, type: select, options: {values: [screen, docs, field, leads, chart, teams, support, green, mobile, olu, michael, press, students]}}
+      - {name: style, label: Cover style, type: select, options: {values: [screen, docs, field, leads, dashboard, teams, support, green, mobile, olu, michael, press, students]}}
       - {name: access, label: Account portal, type: boolean}
       - {name: description, label: Overview, type: text, required: true}
       - {name: points, label: Key achievements, type: text, list: true}

@@ -151,7 +151,7 @@
   .stage,.project>.demo { aspect-ratio:1.65 }
   .project>.demo { min-height:264px }
   .scene-field .device img { border-width:2px }
-  .crop-label small,.metric small,.land small,.scene-olu small { font-size:2.5cqw }
+  .crop-label small,.land small,.scene-olu small { font-size:2.5cqw }
   .scene-support .upgrade { font-size:3.1cqw }
 }
 @media (max-width:535px) {

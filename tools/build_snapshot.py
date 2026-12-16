@@ -86,11 +86,11 @@ def project(x, n):
                         for url, caption in gallery[:3 if style == 'mobile' else 1])
         if style == 'field':
             shots = '<div class="crop-label"><small>Field reports</small><span lang="ur" dir="rtl">فصل کی صحت</span><strong>Crop health</strong></div>' + shots
-        elif style == 'chart':
-            shots = '<div class="metric"><strong>746</strong><small>API processes</small></div>' + shots
         elif style == 'support':
             shots += '<div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div>'
         surface = f'<div class="stage scene-{style}"><div class="device">{shots}</div></div>'
+    elif style == 'press':
+        surface = (ROOT / 'tools' / 'examples' / 'masthead.html').read_text(encoding='utf8')
     elif style == 'olu':
         surface = ('<div class="stage scene-olu" aria-hidden="true"><div>Olu<br><em>Olufote.</em>'
                    '<small>The Wealth Pyramid</small></div><div class="pyramid"><i></i><i></i><i></i><i></i></div></div>')
@@ -169,7 +169,7 @@ def metadata(site):
     title, desc = site['seoTitle'], site['seoDescription']
     person = {'@context': 'https://schema.org', '@type': 'Person', '@id': HOME+'#person',
               'name': 'Hamza Bin Maqsood', 'url': HOME,
-              'image': HOME+'assets/images/hamza-profile.webp',
+              'image': HOME+'assets/images/hamza-portrait.webp',
               'jobTitle': 'AI Engineer & Full-Stack Developer', 'description': desc,
               'knowsAbout': ['PHP', 'Python', 'React', 'Angular', 'FastAPI', 'Django', 'RAG', 'n8n'],
               'sameAs': SOCIAL}
