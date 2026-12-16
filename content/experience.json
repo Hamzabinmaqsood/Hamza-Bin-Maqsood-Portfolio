@@ -1,12 +1,12 @@
 [
   {
     "date": "Sep 2025 – Present",
-    "role": "Software Engineer · AI, Backend & Full-Stack",
+    "role": "Software Engineer · AI & Full-Stack",
     "company": "syntecX",
     "points": [
-      "Migrated a Django agriculture backend to asynchronous FastAPI and PostGIS. Validated migrated data and login compatibility with 328 passing tests.",
-      "Built weekly crop health PDFs in English and Urdu, combining satellite imagery, forecasts and rule-based alerts. Implemented right-to-left text in Nastaliq.",
-      "Led PHP and backend upgrades across enterprise platforms while preserving existing API contracts for React, Angular and mobile clients."
+      "Rebuilt a Django agriculture service in FastAPI and PostGIS. All 328 tests passed, including checks for migrated data and existing logins.",
+      "Built weekly crop reports in English and Urdu using satellite imagery, weather forecasts and right-to-left Nastaliq text.",
+      "Led backend upgrades for WhereWorks, Telenor Smart Teams and the Support Portal. I used Postman and Newman to check that existing clients still received the responses they expected."
     ],
     "tags": [
       "Python",
@@ -18,36 +18,24 @@
       "PostGIS"
     ],
     "visible": true,
-    "order": 1
+    "order": 1,
+    "logo": "assets/images/logos/syntecx.webp"
   },
   {
-    "date": "Jul 2025 – Aug 2025",
-    "role": "Software & Tech Intern",
-    "company": "Inter-Services Public Relations (ISPR)",
+    "role": "Full-Stack Mobile Developer",
+    "company": "Save The Trees · Volunteer",
+    "date": "Ongoing",
     "points": [
-      "Wrote Python scripts to automate routine internal tasks. Supported the IT team with digital communications and coordinated technical work across teams."
+      "I’m building Green Pakistan 360, a mobile app where people can report environmental issues with photos and map locations, follow updates and document trees they plant."
     ],
     "tags": [
-      "Python",
-      "Automation"
+      "Flutter",
+      "Django REST",
+      "PostGIS"
     ],
     "visible": true,
-    "order": 2
-  },
-  {
-    "date": "Jun 2025 – Aug 2025",
-    "role": "Full Stack & Web Development Intern",
-    "company": "AJ&K Information Technology Board",
-    "points": [
-      "Built reusable React components for the web and React Native screens for mobile applications. Connected screens to REST APIs and managed application state with senior developers on government digital services."
-    ],
-    "tags": [
-      "React",
-      "React Native",
-      "REST APIs"
-    ],
-    "visible": true,
-    "order": 3
+    "order": 2,
+    "logo": "assets/images/logos/leaf.svg"
   },
   {
     "date": "Sep 2024 – Sep 2025",
@@ -62,22 +50,56 @@
       "OpenRouteService"
     ],
     "visible": true,
+    "order": 3,
+    "proof": "https://github.com/Hamzabinmaqsood/Tourista-FullStack",
+    "logo": "assets/images/logos/uajk.webp"
+  },
+  {
+    "date": "Jul 2025 – Aug 2025",
+    "role": "Software & Tech Intern",
+    "company": "Inter-Services Public Relations (ISPR)",
+    "points": [
+      "Wrote Python scripts to automate routine internal tasks. Supported the IT team with digital communications and coordinated technical work across teams."
+    ],
+    "tags": [
+      "Python",
+      "Automation"
+    ],
+    "visible": true,
     "order": 4,
-    "proof": "https://github.com/Hamzabinmaqsood/Tourista-FullStack"
+    "logo": "assets/images/logos/ispr.webp"
+  },
+  {
+    "date": "Jun 2025 – Aug 2025",
+    "role": "Full-Stack Intern · Python & React",
+    "company": "AJ&K Information Technology Board",
+    "points": [
+      "Worked with Python, React and React Native on public services. Built reusable web components and mobile screens, connected them to REST APIs and managed application state."
+    ],
+    "tags": [
+      "Python",
+      "React",
+      "React Native",
+      "REST APIs"
+    ],
+    "visible": true,
+    "order": 5,
+    "logo": "assets/images/logos/itb.webp"
   },
   {
     "date": "Jun 2024 – Sep 2024",
-    "role": ".NET Developer Intern",
+    "role": "AI Engineering Intern",
     "company": "Hi-Tech Solutions",
     "points": [
-      "Built ASP.NET MVC modules in C#, including form validation, routing and session handling. Designed SQL Server tables and wrote queries and stored procedures for the application."
+      "Worked on backend modules and data handling during my AI engineering internship. Wrote SQL queries and stored procedures and added validation for submitted data."
     ],
     "tags": [
-      "C#",
-      "ASP.NET MVC",
-      "SQL Server"
+      "AI engineering",
+      "SQL",
+      "Data validation"
     ],
     "visible": true,
-    "order": 5
+    "order": 6,
+    "logo": "assets/images/logos/hts.webp"
   }
 ]

@@ -8,10 +8,10 @@
 .credential .row-links { margin-top:6px }
 .award { display:inline-block; color:var(--brand); letter-spacing:.025em }
 .credential:has(.award) { background:var(--soft); border-color:transparent }
-dialog { padding:0; color:var(--ink); background:var(--surface); border:0; border-radius:20px; width:min(740px,94vw); max-height:88vh; max-height:88dvh; overscroll-behavior:contain }
+dialog { padding:0; color:var(--ink); background:var(--surface); border:0; border-radius:20px; width:min(810px,94vw); max-height:88vh; max-height:88dvh; overscroll-behavior:contain }
 dialog::backdrop { background:#080d1ccc }
 body:has(dialog[open]) { overflow:hidden }
-.dialog-head { display:flex; align-items:center; justify-content:space-between; padding:16px 26px; gap:16px; border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0 }
+.dialog-head { display:flex; align-items:center; justify-content:space-between; padding:16px 26px; gap:16px; border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:3 }
 .dialog-head h2 { font-size:clamp(20px,2.4vw,28px); letter-spacing:-.04em; line-height:1.15 }
 .dialog-head svg { transform:rotate(45deg) }
 #preview { padding:24px 26px }

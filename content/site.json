@@ -1,13 +1,13 @@
 {
-  "heroIntro": "Open to work",
+  "heroIntro": "Available for new projects",
   "heroOpening": "AI Engineer",
   "heroAccent": "Full-Stack",
   "heroClosing": "Developer.",
-  "heroDescription": "I build AI tools and full-stack web apps with PHP, Python and React. My work ranges from document search with citations to crop reports in English and Urdu.",
-  "aboutParagraph1": "I’m Hamza, a software engineer based in Islamabad. I work across the stack, from React screens and PHP services to the Python APIs that power search and reporting.",
-  "aboutParagraph2": "One problem I enjoyed solving was how to make satellite data useful to a farmer. I worked on weekly reports that put crop imagery and a local forecast in one PDF. Getting Urdu text to read correctly from right to left mattered as much as the data pipeline.",
+  "heroDescription": "I’m Hamza. I build AI tools and web applications with Python, PHP and React, from document search with citations to software for field teams.",
+  "aboutParagraph1": "I’m a software engineer at syntecX in Islamabad. I work on the APIs, databases and interfaces behind business software. I also build websites for clients and volunteer with Save The Trees.",
+  "aboutParagraph2": "One problem I enjoyed solving was how to make satellite data useful to farmers. I built a weekly report that puts crop imagery, a local forecast and field alerts in one PDF. Getting Urdu to read naturally from right to left mattered just as much as calculating the crop health indicators.",
   "location": "Islamabad, Pakistan",
-  "contactDescription": "Tell me what you’re building, who will use it and what they need to do. A sample input and the result you expect are a great start.",
+  "contactDescription": "Have a project in mind? Tell me who it’s for, what they need to do and where you’re getting stuck.",
   "email": "hbinmaqsood@gmail.com",
   "seoTitle": "Hamza Bin Maqsood | AI Engineer & Full-Stack Developer · PHP & Python",
   "seoDescription": "Hamza Bin Maqsood builds AI tools and full-stack applications with PHP, Python, React and Angular. Explore document search, bilingual crop reports and web platforms."

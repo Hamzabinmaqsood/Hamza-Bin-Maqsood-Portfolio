@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#faf9f6"/>
+<rect width="1200" height="630" fill="#f8faf7"/>
 <path stroke="#d9dad8" stroke-width="2" d="M72 146H1128M72 498H1128"/>
-<g font-family="Inter,sans-serif" fill="#141920">
-<rect x="72" y="52" width="56" height="56" fill="#294fee" rx="14"/>
+<g font-family="Inter,sans-serif" fill="#112d2b">
+<rect x="72" y="52" width="56" height="56" fill="#006655" rx="14"/>
 <path transform="translate(72 52) scale(1.4)" fill="white" d="M11 9h6l-1 8h9l1-8h6l-4 22h-6l2-9h-9l-2 9H7z"/>
 <text x="146" y="93" font-size="36" font-weight="700" letter-spacing="-1.7">Hamza Bin Maqsood</text>
-<text x="67" y="293" font-size="111" font-weight="700" letter-spacing="-7">AI Engineer <tspan font-family="Liberation Serif" font-style="italic" font-weight="400" fill="#254ee9">&amp;</tspan></text>
-<text x="67" y="421" font-size="107" font-weight="700" letter-spacing="-7">Full-Stack <tspan dx="13" font-family="Liberation Serif" font-style="italic" fill="#254ee9" font-size="117" font-weight="400" letter-spacing="-6">Developer.</tspan></text>
+<text x="67" y="293" font-size="111" font-weight="700" letter-spacing="-7">AI Engineer <tspan font-family="Liberation Serif" font-style="italic" font-weight="400" fill="#006655">&amp;</tspan></text>
+<text x="67" y="421" font-size="107" font-weight="700" letter-spacing="-7">Full-Stack <tspan dx="13" font-family="Liberation Serif" font-style="italic" fill="#006655" font-size="117" font-weight="400" letter-spacing="-6">Developer.</tspan></text>
 <text x="74" y="574" font-family="Liberation Mono" letter-spacing="2" font-size="26">PHP  /  PYTHON  /  REACT  /  ANGULAR</text>
 </g>
-<g transform="translate(1042 246) rotate(16)"><circle r="76" fill="#254ee9"/><path d="M0 -48V48M-48 0H48M-34 -34L34 34M-34 34L34 -34" stroke="white" stroke-width="12"/></g></svg>
+</svg>

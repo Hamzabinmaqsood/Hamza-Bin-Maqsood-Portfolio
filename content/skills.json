@@ -13,12 +13,12 @@
   {
     "title": "APIs & services",
     "items": [
-      "PHP",
-      "Slim 4",
       "Python",
+      "PHP",
       "FastAPI",
       "Django",
-      "WordPress"
+      "Slim 4",
+      "REST"
     ],
     "visible": true,
     "order": 2
@@ -30,7 +30,8 @@
       "Angular",
       "React Native",
       "Next.js",
-      "TypeScript"
+      "TypeScript",
+      "Flutter"
     ],
     "visible": true,
     "order": 3

@@ -2,8 +2,8 @@
   {
     "example": "docs",
     "title": "DocuMind",
-    "category": "AI",
-    "description": "Ask a question about a document, then open the exact passage behind the answer. Built for people who need to check a policy before replying.",
+    "category": "Personal",
+    "description": "Ask a question about a document and check the passage behind the answer. If the text doesn’t cover the question, DocuMind says so.",
     "tags": [
       "Python",
       "FastAPI",
@@ -12,41 +12,31 @@
     ],
     "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
     "points": [
-      "A support agent needs to know what a policy actually covers. The web interface accepts PDF, Markdown and text files, then splits the text into overlapping passages.",
+      "I built a document search tool for people who need to check a policy before replying. The app takes PDF, Markdown and text files and breaks the content into overlapping passages.",
       "Gemini turns each passage into a vector. PostgreSQL and pgvector find the passages most similar to the question. The API returns filenames, passage numbers, excerpts and similarity scores.",
-      "The example compares a question the policy answers with one it leaves open. Both use the same fictional policy."
+      "Try both questions below. The fictional returns policy specifies a deadline but leaves shipping costs open."
     ],
     "visible": true,
-    "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
     "architecture": "Upload → Text passages → Vector search → Answer with sources",
-    "order": 1
-  },
-  {
-    "example": "press",
-    "title": "The Azadi Times",
-    "category": "Full-stack",
-    "description": "Editors can keep publishing in WordPress while readers browse a Next.js site. A PHP plugin connects the two and refreshes cached pages when an article changes.",
-    "tags": [
-      "PHP",
-      "WordPress",
-      "Next.js",
-      "TypeScript"
-    ],
-    "github": "https://github.com/Hamzabinmaqsood/The-Azadi-Times",
-    "points": [
-      "A newsroom needs to keep its existing editing workflow and article URLs. The frontend reads posts, authors and categories from the WordPress REST API.",
-      "The PHP plugin sends a refresh request when an editor publishes an update. Next.js can then serve the updated story without a full site rebuild.",
-      "The integration also handles reader accounts, comments and membership access. The illustration uses a fictional article and never publishes anything."
-    ],
-    "visible": true,
-    "architecture": "WordPress → PHP hook → Next.js revalidation → Reader",
-    "order": 2
+    "order": 1,
+    "discipline": "AI engineering",
+    "style": "docs",
+    "gallery": [
+      {
+        "image": "assets/images/projects/documind.webp",
+        "caption": "DocuMind · Document search interface"
+      },
+      {
+        "image": "assets/images/projects/fastapi-pgvector-rag.png",
+        "caption": "A sample answer with links to its sources"
+      }
+    ]
   },
   {
     "example": "geo",
-    "title": "Bilingual crop reports",
-    "category": "Backend",
-    "description": "Weekly PDFs put satellite imagery, local forecasts and crop alerts in the same report. Farmers can read the results in English or Urdu.",
+    "title": "LIMS · Kissan Ki Pehchan",
+    "category": "SyntecX",
+    "description": "I rebuilt the agriculture API and created weekly crop reports that combine satellite imagery, forecasts and field alerts in English and Urdu.",
     "tags": [
       "FastAPI",
       "PostGIS",
@@ -61,13 +51,47 @@
       "The reporting service combines Sentinel Hub vegetation indices with OpenWeatherMap forecasts. Rules turn these inputs into alerts for each weekly report.",
       "I used ReportLab to lay out the PDF in English and Urdu, including right-to-left Nastaliq text. The chart here uses fictional measurements to illustrate the two languages."
     ],
-    "order": 3
+    "order": 2,
+    "discipline": "Backend",
+    "style": "field",
+    "live": "https://farmerapp.limspakistan.org/",
+    "access": true,
+    "gallery": [
+      {
+        "image": "assets/images/projects/kissan.webp",
+        "caption": "Weather and field tools in the Urdu mobile app"
+      },
+      {
+        "image": "assets/images/projects/lims.webp",
+        "caption": "Kissan Ki Pehchan · Web dashboard header"
+      }
+    ]
+  },
+  {
+    "title": "Olu Olufote",
+    "category": "Freelance",
+    "discipline": "Full-stack",
+    "style": "olu",
+    "live": "https://olufote.com/",
+    "github": "https://github.com/Hamzabinmaqsood/Olu-Olufote",
+    "description": "A personal website that brings Olu’s ventures, writing and Wealth Pyramid framework together with a guided self-assessment.",
+    "points": [
+      "I organized the site around the choices visitors make. Readers can explore a venture, learn how the framework works or use the assessment to find their starting point.",
+      "I connected the contact form to a PHP handler and built responsive layouts for mobile and desktop."
+    ],
+    "tags": [
+      "PHP",
+      "JavaScript",
+      "CSS"
+    ],
+    "order": 3,
+    "visible": true
   },
   {
     "example": "leads",
-    "title": "AI lead router",
-    "category": "AI",
-    "description": "Every inquiry goes into Google Sheets. High-priority leads also reach a sales channel in Discord with a draft reply for a person to review.",
+    "title": "AI Lead Router",
+    "category": "Personal",
+    "description": "An n8n workflow scores new inquiries, logs them in Google Sheets and alerts the sales team in Discord with a draft reply.",
     "tags": [
       "n8n",
       "Gemini",
@@ -77,19 +101,177 @@
     "github": "https://github.com/Hamzabinmaqsood/n8n-lead-agent",
     "points": [
       "A webhook receives the original inquiry. Gemini returns a structured score, a short summary and a suggested response.",
-      "The workflow writes a row to Google Sheets for each lead. The exported rule sends a Discord alert when the score is at least 7 out of 10.",
+      "Every lead gets a row in Google Sheets. A configurable score threshold decides which inquiries also trigger an alert.",
       "The workflow JSON and Docker Compose setup are in the repository. Move the cutoff in the example to see who would trigger an alert."
     ],
     "visible": true,
-    "screenshot": "assets/images/projects/n8n-lead-agent.png",
-    "secondaryScreenshot": "assets/images/projects/n8n-discord-alert.png",
     "architecture": "Webhook → Gemini → Google Sheets → Conditional Discord alert",
-    "order": 4
+    "order": 4,
+    "discipline": "AI engineering",
+    "style": "leads",
+    "gallery": [
+      {
+        "image": "assets/images/projects/n8n-lead-agent.png",
+        "caption": "Lead qualification workflow in n8n"
+      },
+      {
+        "image": "assets/images/projects/n8n-discord-alert.png",
+        "caption": "Example alert and draft response in Discord"
+      }
+    ]
+  },
+  {
+    "title": "WhereWorks v3",
+    "category": "SyntecX",
+    "discipline": "Full-stack",
+    "style": "chart",
+    "live": "https://app.where.works/",
+    "access": true,
+    "description": "I upgraded the backend behind a field operations dashboard, checking compatibility across 746 API processes.",
+    "points": [
+      "Managers use WhereWorks to follow team activity, customer visits and orders. The dashboard and mobile clients needed to keep working throughout a backend upgrade.",
+      "I updated backend dependencies and compared API responses against existing contracts. Automated Postman and Newman checks helped flag changes before they reached users."
+    ],
+    "tags": [
+      "PHP",
+      "REST APIs",
+      "Postman",
+      "Newman"
+    ],
+    "gallery": [
+      {
+        "image": "assets/images/projects/customers.webp",
+        "caption": "WhereWorks · Customer types chart"
+      }
+    ],
+    "order": 5,
+    "visible": true
+  },
+  {
+    "title": "Green Pakistan 360",
+    "category": "Volunteer",
+    "discipline": "Full-stack",
+    "style": "green",
+    "github": "https://github.com/Hamzabinmaqsood/envirohub_citizen",
+    "description": "I’m volunteering with Save The Trees on a mobile app for reporting environmental issues and documenting tree planting.",
+    "points": [
+      "A resident can attach a photo and a map location to a report. Nearby reports help the community see what has already been raised.",
+      "I’m connecting the Flutter app to a Django REST backend with PostGIS. The work includes tracking status changes, notifying residents and recording tree planting submissions for review.",
+      "The project is in development. The public repository contains the citizen app under its earlier name, EnviroHub."
+    ],
+    "architecture": "Photo and location → Community report → Team follow-up → Status update",
+    "tags": [
+      "Flutter",
+      "Django REST",
+      "PostGIS"
+    ],
+    "order": 6,
+    "visible": true
+  },
+  {
+    "example": "press",
+    "title": "The Azadi Times",
+    "category": "Freelance",
+    "description": "I connected a Next.js news site to a PHP publishing service so editors can update stories without rebuilding the whole site.",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "PHP",
+      "REST API"
+    ],
+    "github": "https://github.com/Hamzabinmaqsood/The-Azadi-Times",
+    "points": [
+      "I built the reader experience around articles, authors, categories and archives. Editors kept their publishing workflow and existing article URLs.",
+      "A PHP hook tells Next.js which pages need a refresh when a story changes. The integration also handles reader accounts, comments and membership access.",
+      "The sample headline demonstrates how an editorial change reaches the reader. It runs locally."
+    ],
+    "visible": true,
+    "architecture": "Editor publishes → PHP hook → Next.js refresh → Updated article",
+    "order": 7,
+    "discipline": "Full-stack",
+    "style": "press",
+    "live": "https://azaditimes.com/"
+  },
+  {
+    "title": "Telenor Smart Teams",
+    "category": "SyntecX",
+    "discipline": "Backend",
+    "style": "teams",
+    "live": "https://www.telenorsmartteams.com/dist/#/accounts",
+    "access": true,
+    "description": "I modernized the backend for a field team platform and checked 721 API processes used by its web and mobile clients.",
+    "points": [
+      "The platform connects people, locations, visits and daily reporting. Small changes to a response can affect several client screens.",
+      "I upgraded services and dependencies while maintaining compatibility with earlier responses. I ran automated regression checks with Postman and Newman."
+    ],
+    "tags": [
+      "PHP",
+      "REST APIs",
+      "Newman"
+    ],
+    "gallery": [
+      {
+        "image": "assets/images/projects/smart-teams.webp",
+        "caption": "Telenor Smart Teams · Sign-in page"
+      }
+    ],
+    "order": 8,
+    "visible": true
+  },
+  {
+    "title": "Michael Lupolover",
+    "category": "Freelance",
+    "discipline": "Full-stack",
+    "style": "michael",
+    "live": "https://michaellupolover.com/",
+    "description": "A professional site connecting Michael’s three businesses, legal background and published insights with a single point of contact.",
+    "points": [
+      "I separated the business profiles from the legal biography so visitors can get to the relevant part of Michael’s work from the homepage.",
+      "The site brings business details, articles and contact options together in a responsive layout. Visitors can move between sections without losing the main navigation."
+    ],
+    "tags": [
+      "Responsive web",
+      "Contact form"
+    ],
+    "gallery": [
+      {
+        "image": "assets/images/projects/michael.webp",
+        "caption": "Michael Lupolover · Homepage"
+      }
+    ],
+    "order": 9,
+    "visible": true
+  },
+  {
+    "title": "Support Portal",
+    "category": "SyntecX",
+    "discipline": "Full-stack",
+    "style": "support",
+    "live": "https://support.syntracx.com/dist/#/support/dashboard",
+    "access": true,
+    "description": "I upgraded the support workspace from Angular 8 to Angular 22 and updated the PHP services behind it.",
+    "points": [
+      "Support teams use one workspace to open the applications they manage. I modernized the dashboard and updated dependencies across the web interface and backend.",
+      "The earlier Angular 8 grid gave each application its own launch button. The Angular 22 workspace brings the application count and refresh action into a common header. I kept API responses compatible throughout the upgrade."
+    ],
+    "tags": [
+      "Angular 22",
+      "PHP",
+      "Slim 4"
+    ],
+    "gallery": [
+      {
+        "image": "assets/images/projects/support-8.webp",
+        "caption": "Angular 8 · Previous application grid"
+      }
+    ],
+    "order": 10,
+    "visible": true
   },
   {
     "example": "travel",
     "title": "Tourista",
-    "category": "Full-stack",
+    "category": "Personal",
     "description": "I connected React Native screens to a Django REST backend for my final-year travel app. Travelers can organize itineraries and get AI-based trip recommendations.",
     "tags": [
       "Python",
@@ -103,12 +285,28 @@
       "I integrated OpenRouteService and AI-based recommendation logic for travel planning. I also designed the relational schema and optimized database queries."
     ],
     "visible": true,
-    "order": 5
+    "order": 11,
+    "discipline": "Full-stack",
+    "style": "mobile",
+    "gallery": [
+      {
+        "image": "assets/images/projects/tourista-explore.webp",
+        "caption": "Browse travel services"
+      },
+      {
+        "image": "assets/images/projects/tourista-home.webp",
+        "caption": "Discover destinations"
+      },
+      {
+        "image": "assets/images/projects/tourista-plan.webp",
+        "caption": "Plan a trip with AI suggestions"
+      }
+    ]
   },
   {
     "example": "students",
     "title": "Student records",
-    "category": "Full-stack",
+    "category": "Personal",
     "description": "A searchable register for school staff. One dashboard connects student forms to a Python backend that checks submissions and saves changes.",
     "tags": [
       "Python",
@@ -124,12 +322,14 @@
     ],
     "visible": true,
     "architecture": "Bootstrap form → Flask route → Validation → SQLite",
-    "order": 6
+    "order": 12,
+    "discipline": "Full-stack",
+    "style": "students"
   },
   {
     "example": "farm",
     "title": "KissanKiPehchan",
-    "category": "Backend",
+    "category": "SyntecX",
     "description": "A Django backend for agricultural recommendations, market prices and field reports. It brings satellite vegetation data and weather into PDFs with Urdu text support.",
     "tags": [
       "Django",
@@ -142,11 +342,12 @@
       "Reporting combines weather and vegetation data with a PDF generator that supports Urdu fonts."
     ],
     "visible": false,
-    "order": 7
+    "order": 13,
+    "discipline": "Backend"
   },
   {
     "title": "AI Recommendation API",
-    "category": "AI",
+    "category": "Personal",
     "description": "API-first backend service in Python and FastAPI for structured AI recommendation and scoring workflows.",
     "points": [
       "Designed validated request/response schemas and clean REST endpoints with FastAPI.",
@@ -162,11 +363,12 @@
     "github": "",
     "live": "",
     "visible": false,
-    "order": 8
+    "order": 14,
+    "discipline": "AI engineering"
   },
   {
     "title": "Multi-Vendor E-Commerce Backend",
-    "category": "Backend",
+    "category": "Personal",
     "description": "Role-based e-commerce backend supporting admin, store vendor, and customer workflows across catalogs, carts, and orders.",
     "points": [
       "Implemented role-based access control across platform admins, store owners, and buyers.",
@@ -183,11 +385,12 @@
     "github": "",
     "live": "",
     "visible": false,
-    "order": 9
+    "order": 15,
+    "discipline": "Backend"
   },
   {
     "title": "Enterprise Workforce Management Modules",
-    "category": "Enterprise",
+    "category": "SyntecX",
     "description": "Backend and workflow exposure to enterprise workforce management systems during professional development work.",
     "points": [
       "Worked around attendance, employee workflows, reporting, and internal system modules.",
@@ -203,11 +406,12 @@
     "github": "",
     "live": "",
     "visible": false,
-    "order": 10
+    "order": 16,
+    "discipline": "Enterprise"
   },
   {
     "title": "Student Management System",
-    "category": "Backend",
+    "category": "Personal",
     "description": "Database-driven academic management project focused on CRUD operations, validation, and structured data handling.",
     "points": [
       "Implemented student records, forms, validation, and database operations.",
@@ -224,6 +428,7 @@
     "github": "",
     "live": "",
     "visible": false,
-    "order": 11
+    "order": 17,
+    "discipline": "Backend"
   }
 ]

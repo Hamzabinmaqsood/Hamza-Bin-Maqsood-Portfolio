@@ -58,35 +58,76 @@ def filters(data, labels):
                      for k, v in options)
 
 
+def project_filters(data):
+    labels = ['all', 'AI engineering', 'SyntecX', 'Freelance', 'Personal', 'Volunteer', 'Full-stack']
+    all_keys = [k for p in data for k in (p.get('category'), p.get('discipline')) if k]
+    labels.extend(k for k in dict.fromkeys(all_keys) if k not in labels and k != 'Backend')
+    return '\n'.join(
+        f'<button type="button" data-filter="{e(k)}" aria-pressed="{str(k=="all").lower()}">'
+        f'{e({"all":"All work", "AI engineering":"AI"}.get(k,k))}'
+        f'<span>{len(data) if k=="all" else all_keys.count(k)}</span></button>'
+        for k in labels if k == 'all' or k in all_keys)
+
+
 def project(x, n):
     title = e(x['title'])
     cat = e(x.get('category') or 'Other')
+    discipline = e(x.get('discipline'))
+    style = e(x.get('style') or 'screen')
     key = x.get('example')
     demo = ''
     if key in EXAMPLES:
         demo = (ROOT / 'tools' / 'examples' / f'{key}.html').read_text(encoding='utf8')
+    gallery = [(safe(g.get('image')), e(g.get('caption') or x['title']))
+               for g in x.get('gallery', []) if safe(g.get('image'))]
+    surface = ''
+    if gallery:
+        shots = ''.join(f'<img src="{url}" alt="{caption}" loading="lazy" decoding="async">'
+                        for url, caption in gallery[:3 if style == 'mobile' else 1])
+        if style == 'field':
+            shots = '<div class="crop-label"><small>Field reports</small><span lang="ur" dir="rtl">فصل کی صحت</span><strong>Crop health</strong></div>' + shots
+        elif style == 'chart':
+            shots = '<div class="metric"><strong>746</strong><small>API processes</small></div>' + shots
+        elif style == 'support':
+            shots += '<div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div>'
+        surface = f'<div class="stage scene-{style}"><div class="device">{shots}</div></div>'
+    elif style == 'olu':
+        surface = ('<div class="stage scene-olu" aria-hidden="true"><div>Olu<br><em>Olufote.</em>'
+                   '<small>The Wealth Pyramid</small></div><div class="pyramid"><i></i><i></i><i></i><i></i></div></div>')
+    elif style == 'green':
+        surface = ('<div class="stage scene-green"><div class="land"><img src="assets/images/logos/leaf.svg" alt="">'
+                   '<strong>Green Pakistan 360</strong><small>Save The Trees</small></div></div>')
+    elif demo:
+        surface, demo = demo, ''
     details = ''.join(f'<p>{e(point)}</p>' for point in x.get('points', []))
     if x.get('architecture'):
         details += f'<p class="flow">{e(x["architecture"])}</p>'
     if safe(x.get('video')):
         details += f'<video controls preload="none" playsinline aria-label="{title} walkthrough" src="{safe(x["video"])}"></video>'
-    for field, caption in [('screenshot', title + ' · Project screenshot'),
-                           ('secondaryScreenshot', 'Example Discord alert with draft response')]:
-        url = safe(x.get(field))
-        if url:
+    if demo:
+        details += '<h4>Interactive example</h4>' + demo
+    if gallery:
+        details += f'<div class="gallery gallery-{style}">'
+        for url, caption in gallery:
             details += (f'<figure><a href="{url}" target="_blank" rel="noopener noreferrer">'
                         f'<img loading="lazy" src="{url}" alt="{caption}">'
-                        f'<figcaption>Open full screenshot {icon()}</figcaption></a></figure>')
-    links = link(x.get('github'), 'Source code', x['title']) + link(x.get('live'), 'Live demo', x['title'])
+                        f'<figcaption>{caption} {icon()}</figcaption></a></figure>')
+        if style == 'support':
+            details += ('<div class="change"><b>Angular 22</b><p>A shared header now shows the app count and a refresh control above the launcher.</p></div>')
+        details += '</div>' 
+    dest = 'Open portal' if x.get('access') else 'Visit website'
+    links = link(x.get('live'), dest, x['title']) + link(x.get('github'), 'Source code', x['title'])
     more = ''
     if details:
         more = f"""<details class="project-notes"><summary aria-label="Case study for {title}">Case study {icon('plus')}</summary>
           <div class="notes">{details}<div class="row-links">{links}</div></div>
         </details>"""
-    return f"""<article aria-label="{title}" class="project {'featured' if demo else 'compact'}" data-category="{cat}">
-      {demo}
+    access = f'<small class="access">{icon("lock")} Account access</small>' if x.get('access') else ''
+    label = cat + (f' · {discipline}' if discipline else '')
+    return f"""<article aria-label="{title}" class="project" data-category="{cat}" data-discipline="{discipline}">
+      {surface}
       <div class="project-copy">
-        <div class="meta"><span>{n:02} / {cat}</span></div>
+        <div class="meta"><span>{label}</span>{access}</div>
         <h3>{title}</h3>
         <p>{e(x.get('description'))}</p>
         {tags(x)}
@@ -98,12 +139,15 @@ def project(x, n):
 def role(x):
     points = ''.join(f'<li>{e(t)}</li>' for t in x.get('points', []))
     proof = link(x.get('proof'), 'Related project')
+    logo = safe(x.get('logo'))
+    badge = f'<img src="{logo}" width="54" height="54" alt="" loading="lazy">' if logo else ''
     return f"""<article class="job">
-      <p class="meta">{e(x.get('date'))}</p><h3>{e(x.get('role'))}</h3>
-      <strong>{e(x.get('company'))}</strong>
+      <div class="job-head">{badge}<div><p class="meta">{e(x.get('date'))}</p>
+        <h3>{e(x.get('role'))}</h3><strong>{e(x.get('company'))}</strong></div></div>
       <ul class="points">{points}</ul>{tags(x)}
       {f'<div class="row-links">{proof}</div>' if proof else ''}
     </article>"""
+
 
 
 def credential(x):
@@ -127,7 +171,7 @@ def metadata(site):
               'name': 'Hamza Bin Maqsood', 'url': HOME,
               'image': HOME+'assets/images/hamza-profile.webp',
               'jobTitle': 'AI Engineer & Full-Stack Developer', 'description': desc,
-              'knowsAbout': ['PHP', 'Python', 'WordPress', 'FastAPI', 'Django', 'RAG', 'n8n'],
+              'knowsAbout': ['PHP', 'Python', 'React', 'Angular', 'FastAPI', 'Django', 'RAG', 'n8n'],
               'sameAs': SOCIAL}
     schema = json.dumps(person, ensure_ascii=False).replace('<', r'\u003c')
     return f"""<title>{e(title)}</title>
@@ -158,7 +202,7 @@ def build():
     groups = {
         'METADATA': metadata(site),
         'PROJECTS': '\n'.join(project(x, i) for i, x in enumerate(projects, 1)),
-        'FILTERS': filters(projects, {'AI': 'AI engineering'}),
+        'FILTERS': project_filters(projects),
         'CERTIFICATES': '\n'.join(credential(x) for x in certs),
         'CERTFILTERS': filters(certs, {'training': 'Training', 'internship': 'Internships'}),
         'EXPERIENCE': '\n'.join(role(x) for x in items('experience')),

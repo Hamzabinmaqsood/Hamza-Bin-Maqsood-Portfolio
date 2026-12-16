@@ -18,6 +18,12 @@ Edit the files in `content/` directly or through Pages CMS. The GitHub Actions w
 
 Set `visible` to false to hide an entry and `order` to control its position. Files in a public repository remain public even when the site hides an entry.
 
+### Organizing projects
+
+Use `category` to group work by SyntecX, Freelance, Personal or Volunteer. Use `discipline` for AI engineering, Backend or Full-stack. Choose a cover style, then add entries in `gallery` with an image path and a descriptive caption. The mobile style presents three screens together. The first image is the default cover for other gallery styles.
+
+Set `access` to true for a client or employer portal. A portal link opens separately so the case study is still available. Use only public repositories for source links. Review all media for visible account information, private documents and contact details before committing.
+
 ### Project walkthroughs
 
 The six examples in `tools/examples/` use sample data. No records are sent to an API. Set the optional `example` key to a matching file stem to use one. Leave it blank for an ordinary project.
@@ -36,6 +42,8 @@ node --check assets/js/certifications.js
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/. The builder updates marked groups and text slots in `index.html`. Keep the markers in place when changing the layout. The browser uses the generated markup directly. To regenerate the social card, render `tools/social-card.svg` at 1200 × 630 with Inter and Liberation Serif installed, then export to `assets/images/portfolio-card.jpg`.
+Open http://localhost:8000/. [Preview the responsive layout](https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/tools/preview.html) or visit the same path on the local server. The builder updates marked groups and text slots in `index.html`. Keep the markers in place when changing the layout. The browser uses the generated markup directly. To regenerate the social card, render `tools/social-card.svg` at 1200 × 630 with Inter and Liberation Serif installed, then export to `assets/images/portfolio-card.jpg`.
 
 Before publishing, check project and credential filters, keyboard focus, the mobile menu, case study links, both color themes and the six sample controls.
+
+The site serves local Latin subsets of Manrope and Fraunces. Their SIL Open Font Licenses are in `assets/fonts/`.

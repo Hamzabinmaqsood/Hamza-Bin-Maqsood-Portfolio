@@ -1,6 +1,11 @@
 # GitHub-connected CMS: https://app.pagescms.org
 # Sign in with GitHub and select this repository. Only authorized GitHub users can edit.
 media:
+  - name: project_images
+    label: Project images and organization logos
+    input: assets/images
+    output: assets/images
+    categories: [image]
   - name: certificate_images
     label: Certificate thumbnails
     input: assets/images/certificates
@@ -52,6 +57,7 @@ content:
       - {name: date, label: Date range, type: string, required: true}
       - {name: role, label: Job title, type: string, required: true}
       - {name: company, label: Company, type: string, required: true}
+      - {name: logo, label: Organization logo, type: image, options: {media: project_images}}
       - {name: proof, label: Related source URL, type: string}
       - {name: points, label: Accomplishments, type: text, list: true}
       - {name: tags, label: Technologies, type: string, list: true}
@@ -69,7 +75,10 @@ content:
         label: Category
         type: select
         options:
-          values: [Backend, AI, Full-stack, Enterprise]
+          values: [SyntecX, Freelance, Personal, Volunteer]
+      - {name: discipline, label: Discipline, type: select, options: {values: [AI engineering, Full-stack, Backend, Enterprise]}}
+      - {name: style, label: Cover style, type: select, options: {values: [screen, docs, field, leads, chart, teams, support, green, mobile, olu, michael, press, students]}}
+      - {name: access, label: Account portal, type: boolean}
       - {name: description, label: Overview, type: text, required: true}
       - {name: points, label: Key achievements, type: text, list: true}
       - {name: tags, label: Technologies, type: string, list: true}
@@ -77,8 +86,13 @@ content:
       - {name: live, label: Live demo URL, type: string}
       - {name: architecture, label: Workflow summary, type: string}
       - {name: example, label: Interactive example, type: select, options: {values: [docs, press, leads, geo, students, travel]}}
-      - {name: screenshot, label: Screenshot path, type: string}
-      - {name: secondaryScreenshot, label: Second screenshot path, type: string}
+      - name: gallery
+        type: object
+        label: Project screens
+        list: true
+        fields:
+          - {name: image, label: Screenshot, type: image, options: {media: project_images}}
+          - {name: caption, label: Caption and image description, type: string}
       - {name: video, label: Walkthrough MP4 path or HTTPS URL, type: string}
       - {name: visible, label: Show on portfolio, type: boolean}
       - {name: order, label: Display order, type: number}

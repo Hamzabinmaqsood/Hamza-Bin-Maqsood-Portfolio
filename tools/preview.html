@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Portfolio layout preview · Hamza Bin Maqsood</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9eeec;color:#17322f;text-align:center;font:15px/1.4 system-ui,sans-serif}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;justify-content:center;background:white;border-bottom:1px solid #ccc}
+  a{margin-right:16px;color:inherit}
+  button{font:inherit;border:1px solid #d5dedb;background:white;border-radius:7px;cursor:pointer;padding:7px 12px;color:#17322f}
+  [aria-pressed=true]{background:#0b5b4b;color:white}
+  iframe{display:block;background:white;border:0;height:calc(100dvh - 98px);margin:12px auto;border-radius:12px;box-shadow:0 4px 18px #17322f18}
+  output{font-size:13px;min-width:135px}
+</style>
+</head>
+<body>
+<header>
+<a href="../">Open portfolio</a>
+<button data-width="320">Small phone</button>
+<button data-width="390" aria-pressed="true">Phone</button>
+<button data-width="768">Tablet</button>
+<button data-width="1024">Laptop</button>
+<button data-width="1440">Desktop</button>
+<output aria-live="polite"></output>
+</header>
+<iframe width="390" title="Portfolio" src="../"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+function checkWidth(){
+  const root=frame.contentDocument?.documentElement;
+  if(!root) return;
+  document.querySelector('output').textContent=root.clientWidth+'px · '+(root.scrollWidth>root.clientWidth?'Overflow '+(root.scrollWidth-root.clientWidth)+'px':'Fits viewport');
+}
+frame.addEventListener('load',async()=>{
+  await frame.contentDocument.fonts.ready;
+  checkWidth();
+  new ResizeObserver(checkWidth).observe(frame.contentDocument.documentElement);
+});
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
+  frame.width=b.dataset.width;
+  requestAnimationFrame(checkWidth);
+}));
+</script>
+</body></html>

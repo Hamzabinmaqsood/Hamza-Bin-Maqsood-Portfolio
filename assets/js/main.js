@@ -73,10 +73,10 @@
       const value = button.dataset.filter;
       let visible = 0;
       cards.forEach(card => {
-        card.hidden = value !== 'all' && value !== card.dataset.category;
+        card.hidden = value !== 'all' && value !== card.dataset.category && value !== card.dataset.discipline;
         if (!card.hidden) visible += 1;
       });
-      if (status) $(status).textContent = visible + (visible === 1 ? ' project' : ' projects');
+      if (status) $(status).textContent = visible + (group === '#filters' ? ' project' : ' credential') + (visible === 1 ? '' : 's');
     });
   }
   bindFilter('#filters', '.project', '#count');
@@ -85,16 +85,36 @@
   const dialog = $('#viewer');
   const preview = $('#preview');
   if (typeof dialog.showModal === 'function') {
+    let origin;
     document.querySelectorAll('.project-notes').forEach(details => {
-      $('summary', details).addEventListener('click', event => {
+      const card = details.closest('.project');
+      const stage = $('.stage', card);
+      const summary = $('summary', details);
+      summary.setAttribute('aria-haspopup', 'dialog');
+      if (stage) {
+        // The visible summary remains the keyboard entry point for this action.
+        stage.classList.add('expandable');
+        stage.addEventListener('click', () => summary.click());
+      }
+      summary.addEventListener('click', event => {
         event.preventDefault();
         $('#modalTitle').textContent = $('h3', details.closest('.project')).textContent;
-        preview.replaceChildren($('.notes', details).cloneNode(true));
+        // Move the live sample to preserve input state, listeners and unique IDs.
+        origin = details;
+        preview.replaceChildren($('.notes', details));
         dialog.showModal();
         dialog.scrollTop = 0;
       });
     });
-    dialog.addEventListener('close', () => preview.replaceChildren());
+    dialog.addEventListener('close', () => {
+      const notes = $('.notes', preview);
+      if (origin && notes) {
+        notes.querySelectorAll('video').forEach(video => video.pause());
+        origin.append(notes);
+      }
+      origin = null;
+      preview.replaceChildren();
+    });
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
