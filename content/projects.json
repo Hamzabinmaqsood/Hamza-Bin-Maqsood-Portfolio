@@ -1,102 +1,148 @@
 [
   {
-    "title": "AI Lead Qualification & CRM Router",
+    "example": "docs",
+    "title": "DocuMind",
     "category": "AI",
-    "description": "Webhook-driven lead scoring and routing pipeline using n8n, Google Gemini structured outputs, Google Sheets CRM logging, and real-time Discord sales alerts.",
-    "points": [
-      "Scores inbound leads (1-10), classifies hot/warm/cold tiers, summarizes needs, and drafts outreach replies via Gemini.",
-      "Logs normalized records to Google Sheets and routes hot leads (score >= 7) to Discord with draft responses.",
-      "Packaged with Docker Compose, environment isolation, and exported workflow JSON."
-    ],
+    "description": "Ask a question about a document, then open the exact passage behind the answer. Built for people who need to check a policy before replying.",
     "tags": [
-      "n8n",
-      "Google Gemini",
-      "Webhooks",
-      "Google Sheets",
-      "Discord",
-      "Docker"
+      "Python",
+      "FastAPI",
+      "pgvector",
+      "Gemini"
     ],
-    "github": "https://github.com/Hamzabinmaqsood/n8n-lead-agent",
-    "live": "",
-    "screenshot": "assets/images/projects/n8n-lead-agent.png",
-    "secondaryScreenshot": "assets/images/projects/n8n-discord-alert.png",
-    "architecture": "Webhook (JSON) -> Gemini Structured Scorer -> Score >= 7 Switch -> Google Sheets CRM + Discord Alert",
-    "testPayload": {
-      "name": "Sara Khan",
-      "email": "sara@northstarops.io",
-      "company": "Northstar Ops",
-      "message": "We receive 40 inbound leads daily and need automated AI qualification, CRM logging, and instant team alerts launched this month."
-    },
+    "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
+    "points": [
+      "A support agent needs to know what a policy actually covers. The web interface accepts PDF, Markdown and text files, then splits the text into overlapping passages.",
+      "Gemini turns each passage into a vector. PostgreSQL and pgvector find the passages most similar to the question. The API returns filenames, passage numbers, excerpts and similarity scores.",
+      "The example compares a question the policy answers with one it leaves open. Both use the same fictional policy."
+    ],
     "visible": true,
+    "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
+    "architecture": "Upload → Text passages → Vector search → Answer with sources",
     "order": 1
   },
   {
-    "title": "Grounded RAG Knowledge Base API & UI",
-    "category": "AI",
-    "description": "Asynchronous FastAPI and PostgreSQL (pgvector) RAG backend with HNSW cosine similarity search, Gemini embeddings, verifiable citations, and a web chat UI.",
-    "points": [
-      "Ingests PDF, Markdown, and TXT files, chunks with overlap, and generates 768-dim normalized Gemini embeddings.",
-      "Executes cosine similarity retrieval in PostgreSQL pgvector with source filenames, chunk indices, and match scores.",
-      "Includes a browser interface for document ingestion, deletion, Top-K tuning, and grounded Q&A."
-    ],
+    "example": "press",
+    "title": "The Azadi Times",
+    "category": "Full-stack",
+    "description": "Editors can keep publishing in WordPress while readers browse a Next.js site. A PHP plugin connects the two and refreshes cached pages when an article changes.",
     "tags": [
-      "FastAPI",
-      "PostgreSQL",
-      "pgvector",
-      "Google Gemini",
-      "Async Python",
-      "Docker"
+      "PHP",
+      "WordPress",
+      "Next.js",
+      "TypeScript"
     ],
-    "github": "https://github.com/Hamzabinmaqsood/fastapi-pgvector-rag",
-    "live": "https://fastapi-pgvector-rag.onrender.com",
-    "screenshot": "assets/images/projects/fastapi-pgvector-rag.png",
-    "architecture": "Upload (PDF/MD/TXT) -> Overlap Chunker -> Gemini 768-d Embeddings -> Neon pgvector HNSW -> Grounded Citations",
-    "testEndpoint": "/chat",
+    "github": "https://github.com/Hamzabinmaqsood/The-Azadi-Times",
+    "points": [
+      "A newsroom needs to keep its existing editing workflow and article URLs. The frontend reads posts, authors and categories from the WordPress REST API.",
+      "The PHP plugin sends a refresh request when an editor publishes an update. Next.js can then serve the updated story without a full site rebuild.",
+      "The integration also handles reader accounts, comments and membership access. The illustration uses a fictional article and never publishes anything."
+    ],
     "visible": true,
+    "architecture": "WordPress → PHP hook → Next.js revalidation → Reader",
     "order": 2
   },
   {
-    "title": "KissanKiPehchan — Agri-Tech & Farm Backend",
+    "example": "geo",
+    "title": "Bilingual crop reports",
     "category": "Backend",
-    "description": "Multi-app Django backend supporting crop recommendations, mandi pricing, NDVI/weather reporting, PDF generation, voice endpoints, and community workflows.",
-    "points": [
-      "Built modular Django apps covering crop recommendations, mandi rate fetching, farm/dashboard workflows, and community moderation.",
-      "Implemented NDVI and weather service integrations alongside custom PDF report generation with multilingual/Urdu font support.",
-      "Added database backup commands, REST endpoints, and structured data/admin tooling."
-    ],
+    "description": "Weekly PDFs put satellite imagery, local forecasts and crop alerts in the same report. Farmers can read the results in English or Urdu.",
     "tags": [
-      "Python",
-      "Django",
-      "DRF",
-      "PostgreSQL",
-      "REST APIs",
-      "PDF Generation"
+      "FastAPI",
+      "PostGIS",
+      "ReportLab",
+      "Python"
     ],
-    "github": "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend",
-    "live": "",
+    "github": "https://github.com/Hamzabinmaqsood/lims-fastapi",
     "visible": true,
+    "architecture": "Field boundary → Satellite & weather data → Rules → Bilingual PDF",
+    "points": [
+      "At syntecX, I rebuilt a Django agriculture backend as an asynchronous FastAPI service backed by PostgreSQL and PostGIS. The migration included data checks and login compatibility. The test suite passed 328 tests.",
+      "The reporting service combines Sentinel Hub vegetation indices with OpenWeatherMap forecasts. Rules turn these inputs into alerts for each weekly report.",
+      "I used ReportLab to lay out the PDF in English and Urdu, including right-to-left Nastaliq text. The chart here uses fictional measurements to illustrate the two languages."
+    ],
     "order": 3
   },
   {
-    "title": "Tourista — AI Powered Tourism Platform",
+    "example": "leads",
+    "title": "AI lead router",
     "category": "AI",
-    "description": "Smart tourism backend focused on AI-assisted travel planning, structured itineraries, recommendations, and relational data workflows.",
-    "points": [
-      "Built backend modules for user profiles, travel planning workflows, and recommendation logic.",
-      "Structured relational database models and REST endpoints for application features.",
-      "Designed modular service boundaries for scalable feature expansion."
+    "description": "Every inquiry goes into Google Sheets. High-priority leads also reach a sales channel in Discord with a draft reply for a person to review.",
+    "tags": [
+      "n8n",
+      "Gemini",
+      "Google Sheets",
+      "Docker"
     ],
+    "github": "https://github.com/Hamzabinmaqsood/n8n-lead-agent",
+    "points": [
+      "A webhook receives the original inquiry. Gemini returns a structured score, a short summary and a suggested response.",
+      "The workflow writes a row to Google Sheets for each lead. The exported rule sends a Discord alert when the score is at least 7 out of 10.",
+      "The workflow JSON and Docker Compose setup are in the repository. Move the cutoff in the example to see who would trigger an alert."
+    ],
+    "visible": true,
+    "screenshot": "assets/images/projects/n8n-lead-agent.png",
+    "secondaryScreenshot": "assets/images/projects/n8n-discord-alert.png",
+    "architecture": "Webhook → Gemini → Google Sheets → Conditional Discord alert",
+    "order": 4
+  },
+  {
+    "example": "travel",
+    "title": "Tourista",
+    "category": "Full-stack",
+    "description": "I connected React Native screens to a Django REST backend for my final-year travel app. Travelers can organize itineraries and get AI-based trip recommendations.",
     "tags": [
       "Python",
+      "Django REST",
+      "React Native",
+      "OpenRouteService"
+    ],
+    "github": "https://github.com/Hamzabinmaqsood/Tourista-FullStack",
+    "points": [
+      "I built authentication, user profiles and itinerary management, then connected the mobile interface to those endpoints.",
+      "I integrated OpenRouteService and AI-based recommendation logic for travel planning. I also designed the relational schema and optimized database queries."
+    ],
+    "visible": true,
+    "order": 5
+  },
+  {
+    "example": "students",
+    "title": "Student records",
+    "category": "Full-stack",
+    "description": "A searchable register for school staff. One dashboard connects student forms to a Python backend that checks submissions and saves changes.",
+    "tags": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "Bootstrap"
+    ],
+    "github": "https://github.com/Hamzabinmaqsood/hi-tech-fullstack-python-crud",
+    "points": [
+      "This full-stack Python project follows a student record from an HTML form to a persistent database entry.",
+      "Flask routes handle the add, edit and delete actions. SQLite holds the records and the dashboard provides a search view.",
+      "The example shows a small fictional register. Filtering it runs in this browser and does not connect to a student database."
+    ],
+    "visible": true,
+    "architecture": "Bootstrap form → Flask route → Validation → SQLite",
+    "order": 6
+  },
+  {
+    "example": "farm",
+    "title": "KissanKiPehchan",
+    "category": "Backend",
+    "description": "A Django backend for agricultural recommendations, market prices and field reports. It brings satellite vegetation data and weather into PDFs with Urdu text support.",
+    "tags": [
       "Django",
       "PostgreSQL",
-      "AI Integration",
       "REST APIs"
     ],
-    "github": "https://github.com/Hamzabinmaqsood",
-    "live": "",
-    "visible": true,
-    "order": 4
+    "github": "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend",
+    "points": [
+      "Farmers and advisors need local crop information and a report they can share. Separate Django apps handle crop recommendations, market prices, reports and community features.",
+      "Reporting combines weather and vegetation data with a PDF generator that supports Urdu fonts."
+    ],
+    "visible": false,
+    "order": 7
   },
   {
     "title": "AI Recommendation API",
@@ -113,10 +159,10 @@
       "PostgreSQL",
       "REST APIs"
     ],
-    "github": "https://github.com/Hamzabinmaqsood",
+    "github": "",
     "live": "",
-    "visible": true,
-    "order": 5
+    "visible": false,
+    "order": 8
   },
   {
     "title": "Multi-Vendor E-Commerce Backend",
@@ -134,10 +180,10 @@
       "REST Concepts",
       "E-Commerce"
     ],
-    "github": "https://github.com/Hamzabinmaqsood",
+    "github": "",
     "live": "",
-    "visible": true,
-    "order": 6
+    "visible": false,
+    "order": 9
   },
   {
     "title": "Enterprise Workforce Management Modules",
@@ -157,7 +203,7 @@
     "github": "",
     "live": "",
     "visible": false,
-    "order": 7
+    "order": 10
   },
   {
     "title": "Student Management System",
@@ -175,9 +221,9 @@
       "CRUD",
       "Bootstrap"
     ],
-    "github": "https://github.com/Hamzabinmaqsood",
+    "github": "",
     "live": "",
     "visible": false,
-    "order": 8
+    "order": 11
   }
 ]

@@ -1,76 +1,83 @@
 [
   {
-    "date": "Nov 2025 — Present",
-    "role": "Backend Developer",
-    "company": "SyntecX Solutions",
+    "date": "Sep 2025 – Present",
+    "role": "Software Engineer · AI, Backend & Full-Stack",
+    "company": "syntecX",
     "points": [
-      "Developing and maintaining backend modules for enterprise software systems.",
-      "Working with APIs, databases, authentication, and workflow-based features.",
-      "Debugging existing systems and improving backend reliability with senior developers."
+      "Migrated a Django agriculture backend to asynchronous FastAPI and PostGIS. Validated migrated data and login compatibility with 328 passing tests.",
+      "Built weekly crop health PDFs in English and Urdu, combining satellite imagery, forecasts and rule-based alerts. Implemented right-to-left text in Nastaliq.",
+      "Led PHP and backend upgrades across enterprise platforms while preserving existing API contracts for React, Angular and mobile clients."
     ],
     "tags": [
       "Python",
-      "REST APIs",
-      "Databases",
-      "Backend Development",
-      "Debugging"
+      "FastAPI",
+      "PHP 8.5",
+      "Slim 4",
+      "React",
+      "Angular",
+      "PostGIS"
     ],
     "visible": true,
     "order": 1
   },
   {
-    "date": "Sep 2025 — Nov 2025",
-    "role": "Python Backend Developer Intern",
-    "company": "IDIOSOL",
+    "date": "Jul 2025 – Aug 2025",
+    "role": "Software & Tech Intern",
+    "company": "Inter-Services Public Relations (ISPR)",
     "points": [
-      "Worked on backend development tasks involving application workflows and data handling.",
-      "Practiced modular backend development, debugging, and database-driven logic.",
-      "Improved understanding of professional software workflows and documentation."
+      "Wrote Python scripts to automate routine internal tasks. Supported the IT team with digital communications and coordinated technical work across teams."
     ],
     "tags": [
       "Python",
-      "OOP",
-      "Backend Logic",
-      "Database Workflows"
+      "Automation"
     ],
     "visible": true,
     "order": 2
   },
   {
-    "date": "Jun 2025 — Aug 2025",
-    "role": "Web Development Intern",
-    "company": "AJK Information Technology Board",
+    "date": "Jun 2025 – Aug 2025",
+    "role": "Full Stack & Web Development Intern",
+    "company": "AJ&K Information Technology Board",
     "points": [
-      "Worked on web development tasks involving responsive interfaces and API concepts.",
-      "Built and tested components while strengthening software development fundamentals.",
-      "Collaborated in a professional environment and practiced project-based delivery."
+      "Built reusable React components for the web and React Native screens for mobile applications. Connected screens to REST APIs and managed application state with senior developers on government digital services."
     ],
     "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Bootstrap",
-      "Web Development"
+      "React",
+      "React Native",
+      "REST APIs"
     ],
     "visible": true,
     "order": 3
   },
   {
-    "date": "Jul 2024 — Oct 2024",
-    "role": "Full Stack Developer Intern",
-    "company": "Hi-Tech Solution",
+    "date": "Sep 2024 – Sep 2025",
+    "role": "Full-Stack Developer · Tourista",
+    "company": "University of Azad Jammu and Kashmir · Final-year design project",
     "points": [
-      "Worked on a full-stack Python web application involving frontend pages, backend logic, SQLite database operations, CRUD functionality, form handling, validation, search, and debugging. Built a Student Records Management System to understand complete full-stack workflows, routing, database connectivity, and software architecture.",
-      "Practiced CRUD operations, form handling, validation, and debugging.",
-      "Improved understanding of full-stack workflows and software architecture."
+      "Built the Django REST backend and React Native screens for an AI travel app. Implemented user authentication, profiles and itineraries, integrated OpenRouteService and added AI-based trip recommendations."
     ],
     "tags": [
-      "Full Stack",
-      "Database",
-      "CRUD",
-      "Debugging"
+      "Django REST Framework",
+      "React Native",
+      "OpenRouteService"
     ],
     "visible": true,
-    "order": 4
+    "order": 4,
+    "proof": "https://github.com/Hamzabinmaqsood/Tourista-FullStack"
+  },
+  {
+    "date": "Jun 2024 – Sep 2024",
+    "role": ".NET Developer Intern",
+    "company": "Hi-Tech Solutions",
+    "points": [
+      "Built ASP.NET MVC modules in C#, including form validation, routing and session handling. Designed SQL Server tables and wrote queries and stored procedures for the application."
+    ],
+    "tags": [
+      "C#",
+      "ASP.NET MVC",
+      "SQL Server"
+    ],
+    "visible": true,
+    "order": 5
   }
 ]

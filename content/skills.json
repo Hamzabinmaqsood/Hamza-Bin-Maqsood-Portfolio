@@ -1,79 +1,51 @@
 [
   {
-    "title": "Backend Engineering",
+    "title": "AI & automation",
     "items": [
-      "Python",
-      "FastAPI",
-      "Django",
-      "REST APIs",
-      "JWT Authentication",
-      "API Integration"
+      "RAG",
+      "Gemini",
+      "pgvector",
+      "n8n"
     ],
     "visible": true,
     "order": 1
   },
   {
-    "title": "Databases",
+    "title": "APIs & services",
     "items": [
-      "PostgreSQL",
-      "MySQL",
-      "SQLite",
-      "SQL Queries",
-      "Database Design",
-      "ORM Concepts"
+      "PHP",
+      "Slim 4",
+      "Python",
+      "FastAPI",
+      "Django",
+      "WordPress"
     ],
     "visible": true,
     "order": 2
   },
   {
-    "title": "AI & Automation",
+    "title": "Web & mobile",
     "items": [
-      "AI API Integration",
-      "LLM Integration",
-      "Prompt Engineering",
-      "NLP Basics",
-      "Recommendation Workflows"
+      "React",
+      "Angular",
+      "React Native",
+      "Next.js",
+      "TypeScript"
     ],
     "visible": true,
     "order": 3
   },
   {
-    "title": "Tools & Workflow",
+    "title": "Data & testing",
     "items": [
-      "Git",
-      "GitHub",
+      "PostgreSQL",
+      "PostGIS",
+      "MySQL",
+      "Docker",
       "Postman",
-      "Swagger",
-      "VS Code",
-      "Debugging"
+      "Newman"
     ],
     "visible": true,
     "order": 4
-  },
-  {
-    "title": "Frontend Fundamentals",
-    "items": [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Bootstrap",
-      "React Basics",
-      "Responsive Design"
-    ],
-    "visible": true,
-    "order": 5
-  },
-  {
-    "title": "Professional Strengths",
-    "items": [
-      "Problem Solving",
-      "Clean Code",
-      "Documentation",
-      "Team Collaboration",
-      "Fast Learning",
-      "Ownership"
-    ],
-    "visible": true,
-    "order": 6
   }
 ]
