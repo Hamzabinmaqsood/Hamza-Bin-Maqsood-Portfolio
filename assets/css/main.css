@@ -160,10 +160,11 @@ summary::-webkit-details-marker { display:none }
 .scene-leads { --base:#b0a3cb }
 .scene-teams { --base:#94c5e2 }
 .scene-teams .device,.scene-leads .device { width:88% }
-.scene-olu { --base:#f2e5cc; color:#1b3b35; font:italic 400 11cqw/.93 var(--serif); letter-spacing:-.05em; gap:10% }
+.scene-olu { --base:#f2e5cc; color:#1b3b35; gap:10% }
+.scene-olu>div:first-child { font:italic 400 11cqw/.93 var(--serif); letter-spacing:-.05em }
 .scene-olu em { font-style:italic }
 .scene-olu small,.land small,.metric small,.crop-label small { font:600 2cqw/1.4 var(--mono); letter-spacing:.09em; text-transform:uppercase; display:block; margin-top:3cqw }
-.pyramid { display:flex; flex-direction:column; gap:1.15cqw; align-items:center; width:36%; clip-path:polygon(50% 0,100% 100%,0 100%) }
+.pyramid { flex:none; display:flex; flex-direction:column; gap:1.15cqw; align-items:center; width:36%; clip-path:polygon(50% 0,100% 100%,0 100%) }
 .pyramid i { background:#195342; height:7.3cqw; width:100% }
 .pyramid i:first-child { background:#ab7731 }
 .pyramid i:nth-child(2) { background:#92ae97 }
