@@ -196,6 +196,7 @@ def project_page(row, number, rows, source):
     schema = {'@context':'https://schema.org', '@type':'CreativeWork','name':row['title'],'url':url,
               'description':row.get('description'), 'author':{'@type':'Person','name':'Hamza Bin Maqsood','url':HOME},
               'keywords':row.get('tags', [])}
+    section_title = 'What I’m <em>building.</em>' if row.get('style') == 'green' else 'What I <em>built.</em>'
     data = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     content = f"""<!doctype html>
 <html lang="en">
@@ -215,7 +216,7 @@ def project_page(row, number, rows, source):
   <script type="application/ld+json">{data}</script>
 {resources}
   <link rel="stylesheet" href="assets/css/project.css?v=1">
-  <script src="assets/js/gallery.js?v=1" defer></script>
+  <script src="assets/js/gallery.js?v=2" defer></script>
 </head>
 {header}
   <main id="main" class="case-page wrap">
@@ -237,7 +238,7 @@ def project_page(row, number, rows, source):
     </section>
     <section class="case-body {'has-example' if demo else ''}">
       <div class="story-copy">
-        <h2>What I <em>built.</em></h2>
+        <h2>{section_title}</h2>
         {points}
         {steps}
       </div>

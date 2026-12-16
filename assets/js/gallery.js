@@ -16,6 +16,10 @@
 
   function paint(i) {
     index = i;
+    links.forEach((link, k) => {
+      link.tabIndex = k === i ? 0 : -1;
+      link.closest('.slide').setAttribute('aria-hidden', String(k !== i));
+    });
     picks.forEach((b,k) => b.setAttribute('aria-pressed', String(k === i)));
     counter.forEach(el => el.textContent = (i + 1) + ' / ' + total);
     if (!lightbox.open) return;
@@ -31,6 +35,7 @@
     strip.scrollTo({left:i * strip.clientWidth,
       behavior:instant || reduced.matches || lightbox.open ? 'instant' : 'smooth'});
   }
+  paint(index);
   strip.addEventListener('scroll', () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
@@ -72,12 +77,13 @@
   lightbox.addEventListener('close', () => {
     canvas.replaceChildren();
     jump(index,true);
+    links[index].focus({preventScroll:true});
   });
   canvas.addEventListener('touchstart', event => {
     pointerX = event.touches.length === 1 ? event.touches[0].clientX : null;
   }, {passive:true});
   canvas.addEventListener('touchend', event => {
-    if (pointerX === null) return;
+    if (pointerX === null || event.touches.length) return;
     const delta = event.changedTouches[0].clientX - pointerX;
     pointerX = null;
     if (Math.abs(delta) > 48) jump(index + (delta < 0 ? 1 : -1));
