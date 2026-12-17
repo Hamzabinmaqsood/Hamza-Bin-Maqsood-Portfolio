@@ -38,7 +38,9 @@
     "slug": "documind",
     "live": "https://fastapi-pgvector-rag.onrender.com/",
     "liveLabel": "Live demo",
-    "liveNote": "Use a sample document in this shared demo. Keep private files off the server."
+    "liveNote": "Use a sample document in this shared demo. Keep private files off the server.",
+    "seoTitle": "DocuMind – RAG Document Search with FastAPI",
+    "seoDescription": "Explore DocuMind, a Python and FastAPI app that answers questions about PDFs with Gemini and pgvector. Check the cited passages or try a sample policy."
   },
   {
     "example": "geo",
@@ -82,7 +84,9 @@
         "caption": "Urdu mobile app · Profile completion checklist"
       }
     ],
-    "slug": "kissan-ki-pehchan"
+    "slug": "kissan-ki-pehchan",
+    "seoTitle": "LIMS Kissan Ki Pehchan – Django Farm APIs",
+    "seoDescription": "See how Django and PostgreSQL connect field maps, market prices and expert advice. Explore English and Urdu crop reports built with satellite and weather data."
   },
   {
     "title": "Olu Olufote",
@@ -117,7 +121,9 @@
         "image": "assets/images/projects/olu-paths.svg",
         "caption": "Diagram · Finding the right starting point"
       }
-    ]
+    ],
+    "seoTitle": "Olu Olufote – Personal Website in PHP",
+    "seoDescription": "Explore a PHP and JavaScript website for Olu Olufote that connects his ventures, writing and Wealth Pyramid framework with a guided self-assessment."
   },
   {
     "example": "leads",
@@ -159,7 +165,9 @@
     "live": "https://n8n-lead-agent-gitu.onrender.com/",
     "access": true,
     "liveLabel": "Open n8n",
-    "liveNote": "The n8n workspace may require sign-in. Try the example below without an account."
+    "liveNote": "The n8n workspace may require sign-in. Try the example below without an account.",
+    "seoTitle": "AI Lead Router – n8n and Gemini Automation",
+    "seoDescription": "See an n8n workflow score leads with Gemini, log them in Google Sheets and send sales alerts to Discord. Try the scoring threshold with sample leads."
   },
   {
     "title": "WhereWorks v3",
@@ -195,7 +203,9 @@
     ],
     "order": 5,
     "visible": true,
-    "slug": "whereworks"
+    "slug": "whereworks",
+    "seoTitle": "WhereWorks v3 – PHP API Upgrade",
+    "seoDescription": "Explore the PHP backend upgrade for WhereWorks, a field operations dashboard. See how Postman and Newman helped check 746 API processes for compatibility."
   },
   {
     "title": "Green Pakistan 360",
@@ -227,7 +237,9 @@
         "image": "assets/images/projects/reporting.svg",
         "caption": "Diagram · How a community report travels"
       }
-    ]
+    ],
+    "seoTitle": "Green Pakistan 360 – Flutter Volunteer App",
+    "seoDescription": "Follow my volunteer work with Save The Trees on a Flutter app for reporting environmental issues and recording tree planting with photos and map locations."
   },
   {
     "example": "press",
@@ -262,7 +274,9 @@
         "image": "assets/images/projects/publishing.svg",
         "caption": "Diagram · From newsroom to reader"
       }
-    ]
+    ],
+    "seoTitle": "The Azadi Times – Next.js News Website",
+    "seoDescription": "See how I connected a Next.js news site to a PHP publishing service so editors can update individual articles while keeping existing story URLs."
   },
   {
     "title": "Telenor Smart Teams",
@@ -297,7 +311,9 @@
     ],
     "order": 8,
     "visible": true,
-    "slug": "telenor-smart-teams"
+    "slug": "telenor-smart-teams",
+    "seoTitle": "Telenor Smart Teams – Backend Upgrade",
+    "seoDescription": "Explore a PHP backend upgrade for field teams and the automated API checks that covered 721 processes used by web and mobile clients."
   },
   {
     "title": "Michael Lupolover",
@@ -326,7 +342,9 @@
     ],
     "order": 9,
     "visible": true,
-    "slug": "michael-lupolover"
+    "slug": "michael-lupolover",
+    "seoTitle": "Michael Lupolover – Responsive Website",
+    "seoDescription": "Explore a responsive website that brings Michael Lupolover’s businesses, legal background and writing together with a shared contact form."
   },
   {
     "title": "Support Portal",
@@ -361,7 +379,9 @@
     ],
     "order": 10,
     "visible": true,
-    "slug": "support-portal"
+    "slug": "support-portal",
+    "seoTitle": "Support Portal – Angular 8 to 22 Migration",
+    "seoDescription": "Compare the old and new application dashboards and see how I upgraded the support portal from Angular 8 to Angular 22 alongside its PHP services."
   },
   {
     "example": "travel",
@@ -405,7 +425,9 @@
         "caption": "Travel preferences, bookings and favorites"
       }
     ],
-    "slug": "tourista"
+    "slug": "tourista",
+    "seoTitle": "Tourista – AI Travel App in React Native",
+    "seoDescription": "Explore my final-year travel app built with React Native and Django REST Framework. Browse destinations and see how travelers plan trips with AI suggestions."
   },
   {
     "example": "students",
@@ -439,7 +461,9 @@
         "image": "assets/images/projects/records-flow.svg",
         "caption": "Diagram · How a record is saved"
       }
-    ]
+    ],
+    "seoTitle": "Student Records – Python Flask CRUD App",
+    "seoDescription": "Try a sample student register and see how a Python Flask app handles form validation, search, updates and SQLite storage with a Bootstrap interface."
   },
   {
     "example": "farm",

@@ -7,8 +7,12 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
-HOME = 'https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/'
-SOCIAL = ['https://github.com/Hamzabinmaqsood', 'https://www.linkedin.com/in/hamza-bin-maqsood-42336425b']
+HOME = 'https://hamzabinmaqsood.github.io/'
+LEGACY = 'Hamza-Bin-Maqsood-Portfolio'
+AUTHOR = 'Hamza Bin Maqsood'
+CARD = HOME + 'assets/images/portfolio-card.jpg'
+SOCIAL = ['https://github.com/Hamzabinmaqsood', 'https://www.linkedin.com/in/hamza-bin-maqsood-42336425b',
+          'https://www.fiverr.com/emamaa']
 EXAMPLES = {'docs', 'press', 'leads', 'students', 'geo', 'travel'}
 
 
@@ -167,12 +171,17 @@ def project_page(row, number, rows, source):
     name = e(row['title'])
     desc = e(row.get('description'))
     cover = images(row)
-    title = f'{name} · Hamza Bin Maqsood'
+    title = f"{row.get('seoTitle') or row['title']} | {AUTHOR}"
+    description = row.get('seoDescription') or row['description']
     path = f'projects/{slug(row)}/'
     url = HOME+path
-    image = HOME+'assets/images/portfolio-card.jpg'
-    if cover and not cover[0][0].endswith('.svg'):
-        image = ('' if cover[0][0].startswith('https:') else HOME)+cover[0][0]
+    image, alt = CARD, AUTHOR + ' portfolio'
+    for shot in row.get('gallery', []):
+        photo = shot.get('image', '')
+        if safe(photo) and not urlsplit(photo).path.lower().endswith('.svg'):
+            image = photo if photo.startswith('https:') else HOME + photo
+            alt = shot.get('caption') or row['title']
+            break
     header = source[source.index('<body id="top">'):source.index('  <main id="main">')]
     header = re.sub(r'<a ([^>]*?)href="#(top|projects|about|experience|certifications|contact)"',
                     r'<a \1href="../../#\2"', header)
@@ -211,27 +220,26 @@ def project_page(row, number, rows, source):
         <a rel="prev" href="../{slug(prev_row)}/"><small>Previous project</small><strong>{icon("right")} {e(prev_row['title'])}</strong></a>
         <a rel="next" href="../{slug(next_row)}/"><small>Next project</small><strong>{e(next_row['title'])} {icon("right")}</strong></a>
       </div>""" if len(rows)>1 else ''
-    schema = {'@context':'https://schema.org', '@type':'CreativeWork','name':row['title'],'url':url,
-              'description':row.get('description'), 'author':{'@type':'Person','name':'Hamza Bin Maqsood','url':HOME},
-              'keywords':row.get('tags', [])}
+    crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': AUTHOR, 'item': HOME},
+        {'@type': 'ListItem', 'position': 2, 'name': row['title'], 'item': url}
+    ]}
+    work = {'@type': 'CreativeWork', '@id': url+'#project', 'name': row['title'],
+            'url': url, 'description': row['description'], 'keywords': row.get('tags', []),
+            'image': image, 'author': {'@type': 'Person', '@id': HOME+'#person', 'name': AUTHOR, 'url': HOME}}
+    page = {'@type': 'WebPage', '@id': url+'#page', 'url': url, 'name': title,
+            'inLanguage': 'en', 'isPartOf': {'@id': HOME+'#website'},
+            'mainEntity': work, 'breadcrumb': crumbs}
+    head = page_metadata(title, description, url, image, alt, page)
     section_title = 'What I’m <em>building.</em>' if row.get('style') == 'green' else 'What I <em>built.</em>'
-    data = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     content = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{title}</title>
-  <meta name="description" content="{desc}">
-  <link rel="canonical" href="{url}">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{image}">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{data}</script>
+  <meta name="author" content="{AUTHOR}">
+  {head}
 {resources}
   <link rel="stylesheet" href="assets/css/project.css?v=3">
   <script src="assets/js/gallery.js?v=3" defer></script>
@@ -287,13 +295,37 @@ def project_page(row, number, rows, source):
     (folder / 'index.html').write_text(content, encoding='utf8')
 
 
+def write_redirect(path):
+    """GitHub Pages serves static HTML. Keep the former shared URLs usable."""
+    folder = ROOT / LEGACY / path
+    folder.mkdir(parents=True, exist_ok=True)
+    target = HOME + path
+    # The destination is fixed at build time. Preserve section anchors and filters.
+    (folder/'index.html').write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{AUTHOR} | Portfolio moved</title>
+  <link rel="canonical" href="{target}">
+  <meta http-equiv="refresh" content="0; url={target}">
+  <script>if (location.search || location.hash) location.replace("{target}" + location.search + location.hash)</script>
+</head>
+<body><a href="{target}">Visit the new portfolio page</a></body>
+</html>
+""", encoding='utf8')
+
+
 def build_project_pages(rows, html):
     names = [slug(x) for x in rows]
     if len(set(names)) != len(names):
         raise ValueError('Each project needs a unique slug')
     for i, row in enumerate(rows):
         project_page(row, i, rows, html)
-    urls = [HOME] + [HOME+'projects/'+name+'/' for name in names]
+    paths = [''] + [f'projects/{name}/' for name in names]
+    for path in paths:
+        write_redirect(path)
+    (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {HOME}sitemap.xml\n', encoding='utf8')
+    urls = [HOME + path for path in paths]
     entries = ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries+'</urlset>\n', encoding='utf8')
@@ -334,22 +366,47 @@ def credential(x):
     </article>"""
 
 
-def metadata(site):
-    title, desc = site['seoTitle'], site['seoDescription']
-    person = {'@context': 'https://schema.org', '@type': 'Person', '@id': HOME+'#person',
-              'name': 'Hamza Bin Maqsood', 'url': HOME,
-              'image': HOME+'assets/images/hamza-portrait.webp',
-              'jobTitle': 'AI Engineer & Full-Stack Developer', 'description': desc,
-              'knowsAbout': ['PHP', 'Python', 'React', 'Angular', 'FastAPI', 'Django', 'RAG', 'n8n'],
-              'sameAs': SOCIAL}
-    schema = json.dumps(person, ensure_ascii=False).replace('<', r'\u003c')
+def page_metadata(title, desc, url, image, alt, page):
+    homepage = url == HOME
+    kind = 'profile' if homepage else 'article'
+    dimensions = ''
+    if image == CARD:
+        dimensions = ('\n  <meta property="og:image:width" content="1200">'
+                      '\n  <meta property="og:image:height" content="630">')
+    website = {'@type': 'WebSite', '@id': HOME+'#website', 'name': AUTHOR, 'url': HOME}
+    graph = {'@context': 'https://schema.org', '@graph': [website, page]}
+    data = json.dumps(graph, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     return f"""<title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{e(url)}">
+  <meta property="og:type" content="{kind}">
+  <meta property="og:site_name" content="{AUTHOR}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(desc)}">
+  <meta property="og:url" content="{e(url)}">
+  <meta property="og:image" content="{e(image)}">{dimensions}
+  <meta property="og:image:alt" content="{e(alt)}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(desc)}">
-  <script type="application/ld+json">{schema}</script>"""
+  <meta name="twitter:image" content="{e(image)}">
+  <meta name="twitter:image:alt" content="{e(alt)}">
+  <script type="application/ld+json">{data}</script>"""
+
+
+def metadata(site):
+    title, desc = site['seoTitle'], site['seoDescription']
+    person = {'@type': 'Person', '@id': HOME+'#person', 'name': AUTHOR, 'url': HOME,
+              'image': HOME+'assets/images/hamza-portrait.webp',
+              'jobTitle': 'AI Engineer & Full-Stack Developer', 'description': desc,
+              'workLocation': {'@type': 'Place', 'name': site['location']},
+              'knowsAbout': [skill for group in items('skills') for skill in group.get('items', [])],
+              'sameAs': SOCIAL}
+    page = {'@type': 'ProfilePage', '@id': HOME+'#profile', 'url': HOME,
+            'name': title, 'description': desc, 'inLanguage': 'en',
+            'isPartOf': {'@id': HOME+'#website'}, 'mainEntity': person}
+    return page_metadata(title, desc, HOME, CARD, AUTHOR + ', AI Engineer and Full-Stack Developer', page)
 
 
 def contact(site):

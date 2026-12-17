@@ -35,19 +35,24 @@ jobs:
       - name: Generate SEO-friendly HTML
         run: python tools/build_snapshot.py
 
+      - name: Validate search metadata and collect public pages
+        run: |
+          python tools/check_site.py
+          mkdir -p _site/tools
+          cp -R index.html robots.txt sitemap.xml projects Hamza-Bin-Maqsood-Portfolio assets _site/
+          cp tools/preview.html _site/tools/
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _site
 
       # Allow the just-uploaded artifact to become visible to the deployment action.
-      - name: Verify the generated pages and allow the upload to propagate
-        run: |
-          python tools/check_site.py
-          sleep 10
+      - name: Allow the upload to propagate
+        run: sleep 10
 
       - name: Deploy website
         id: deployment

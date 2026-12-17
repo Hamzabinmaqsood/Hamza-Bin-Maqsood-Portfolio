@@ -1,6 +1,6 @@
 # Hamza Bin Maqsood · AI Engineer & Full-Stack Developer
 
-[View the portfolio](https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/)
+[View the portfolio](https://hamzabinmaqsood.github.io/)
 
 A static site built with HTML, CSS, JavaScript and a small Python publishing step. It runs on GitHub Pages. All portfolio content, links and case studies are readable without JavaScript.
 
@@ -30,6 +30,12 @@ The publishing step generates a shareable page under `projects/<slug>/` for each
 
 Each card opens the detail page. The gallery uses the order and captions in `gallery`. Add at least two public images to enable swiping and next / previous controls. Label diagrams and sample data clearly. Full-size links and scrolling still work with JavaScript disabled.
 
+### Search and URL changes
+
+The public site is [hamzabinmaqsood.github.io](https://hamzabinmaqsood.github.io/). The build uses the site root in `tools/build_snapshot.py` for canonical URLs, preview images, structured data, [robots.txt](https://hamzabinmaqsood.github.io/robots.txt) and [sitemap.xml](https://hamzabinmaqsood.github.io/sitemap.xml). Submit the sitemap URL under the root property in Google Search Console.
+
+The sitemap lists the homepage and visible projects. Links under the previous portfolio folder redirect to the corresponding new pages. Keep the verification tag in `index.html` when editing the template. Each project can supply an optional `seoTitle` and `seoDescription`. The title and overview are the defaults.
+
 ### Project walkthroughs
 
 The six examples in `tools/examples/` use sample data. No records are sent to an API. Set the optional `example` key to a matching file stem to use one. Leave it blank for an ordinary project.
@@ -48,7 +54,7 @@ node --check assets/js/certifications.js
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/. [Preview the responsive layout](https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/tools/preview.html) or visit the same path on the local server. The builder updates marked groups and text slots in `index.html`. Keep the markers in place when changing the layout. The browser uses the generated markup directly. To regenerate the social card, render `tools/social-card.svg` at 1200 × 630 with Inter and Liberation Serif installed, then export to `assets/images/portfolio-card.jpg`.
+Open http://localhost:8000/. [Preview the responsive layout](https://hamzabinmaqsood.github.io/tools/preview.html) or visit the same path on the local server. The builder updates marked groups and text slots in `index.html`. Keep the markers in place when changing the layout. The browser uses the generated markup directly. To regenerate the social card, render `tools/social-card.svg` at 1200 × 630 with Inter and Liberation Serif installed, then export to `assets/images/portfolio-card.jpg`.
 
 Before publishing, check project and credential filters, keyboard focus, the mobile menu, project routes, gallery controls, both color themes and the six sample controls.
 

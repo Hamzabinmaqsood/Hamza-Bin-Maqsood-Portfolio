@@ -71,6 +71,8 @@ content:
     list: true
     fields:
       - {name: title, label: Project name, type: string, required: true}
+      - {name: seoTitle, label: Optional search title without author name, type: string}
+      - {name: seoDescription, label: Optional search description, type: text}
       - {name: slug, label: Permanent URL slug, type: string, description: "Use lowercase letters, numbers and hyphens."}
       - name: category
         label: Category
