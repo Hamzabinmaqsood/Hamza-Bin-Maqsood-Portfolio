@@ -25,15 +25,15 @@
   <meta name="twitter:description" content="Hamza Bin Maqsood builds AI tools and full-stack applications with PHP, Python, React and Angular. Explore document search, bilingual crop reports and web platforms.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/#person", "name": "Hamza Bin Maqsood", "url": "https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/", "image": "https://hamzabinmaqsood.github.io/Hamza-Bin-Maqsood-Portfolio/assets/images/hamza-portrait.webp", "jobTitle": "AI Engineer & Full-Stack Developer", "description": "Hamza Bin Maqsood builds AI tools and full-stack applications with PHP, Python, React and Angular. Explore document search, bilingual crop reports and web platforms.", "knowsAbout": ["PHP", "Python", "React", "Angular", "FastAPI", "Django", "RAG", "n8n"], "sameAs": ["https://github.com/Hamzabinmaqsood", "https://www.linkedin.com/in/hamza-bin-maqsood-42336425b"]}</script>
 <!-- STATIC_METADATA_END -->
-  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/hamza-round.png">
-  <link rel="apple-touch-icon" sizes="96x96" href="assets/images/hamza-round.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/hamza-round.png?v=2">
+  <link rel="apple-touch-icon" sizes="96x96" href="assets/images/hamza-round.png?v=2">
   <link rel="preload" href="assets/fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" as="image" href="assets/images/hamza-portrait.webp" fetchpriority="high">
   <script>try{if(localStorage.getItem('hm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="assets/css/main.css?v=8">
+  <link rel="stylesheet" href="assets/css/main.css?v=9">
   <link rel="stylesheet" href="assets/css/certifications.css?v=5">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=9">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=10">
   <script src="assets/js/main.js?v=9" defer></script>
   <script src="assets/js/certifications.js?v=5" defer></script>
 </head>
@@ -118,7 +118,10 @@
         <h3>DocuMind</h3>
         <p>Ask a question about a document and check the passage behind the answer. If the text doesn’t cover the question, DocuMind says so.</p>
         <ul class="tags"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>Gemini</li></ul>
-        <a class="case-link" href="projects/documind/" aria-label="View project DocuMind">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/documind/" aria-label="View project DocuMind">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://fastapi-pgvector-rag.onrender.com/" aria-label="Live demo for DocuMind" target="_blank" rel="noopener noreferrer">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="LIMS · Kissan Ki Pehchan" class="project" data-category="SyntecX" data-discipline="Backend">
@@ -126,9 +129,12 @@
       <div class="project-copy">
         <div class="meta">SyntecX · Backend</div>
         <h3>LIMS · Kissan Ki Pehchan</h3>
-        <p>I rebuilt the agriculture API and created weekly crop reports that combine satellite imagery, forecasts and field alerts in English and Urdu.</p>
-        <ul class="tags"><li>FastAPI</li><li>PostGIS</li><li>ReportLab</li><li>Python</li></ul>
-        <a class="case-link" href="projects/kissan-ki-pehchan/" aria-label="View project LIMS · Kissan Ki Pehchan">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <p>I built Django APIs for farmers to check crop health, follow local market prices and ask agricultural experts about problems in their fields.</p>
+        <ul class="tags"><li>Django</li><li>Django REST Framework</li><li>PostgreSQL</li><li>ReportLab</li></ul>
+        <div class="case-actions">
+          <a class="case-link" href="projects/kissan-ki-pehchan/" aria-label="View project LIMS · Kissan Ki Pehchan">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://farmerapp.limspakistan.org/" aria-label="Live portal for LIMS · Kissan Ki Pehchan" target="_blank" rel="noopener noreferrer">Live portal <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="Olu Olufote" class="project" data-category="Freelance" data-discipline="Full-stack">
@@ -138,7 +144,10 @@
         <h3>Olu Olufote</h3>
         <p>A personal website that brings Olu’s ventures, writing and Wealth Pyramid framework together with a guided self-assessment.</p>
         <ul class="tags"><li>PHP</li><li>JavaScript</li><li>CSS</li></ul>
-        <a class="case-link" href="projects/olu-olufote/" aria-label="View project Olu Olufote">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/olu-olufote/" aria-label="View project Olu Olufote">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://olufote.com/" aria-label="Live site for Olu Olufote" target="_blank" rel="noopener noreferrer">Live site <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="AI Lead Router" class="project" data-category="Personal" data-discipline="AI engineering">
@@ -148,7 +157,10 @@
         <h3>AI Lead Router</h3>
         <p>An n8n workflow scores new inquiries, logs them in Google Sheets and alerts the sales team in Discord with a draft reply.</p>
         <ul class="tags"><li>n8n</li><li>Gemini</li><li>Google Sheets</li><li>Docker</li></ul>
-        <a class="case-link" href="projects/ai-lead-router/" aria-label="View project AI Lead Router">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/ai-lead-router/" aria-label="View project AI Lead Router">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://n8n-lead-agent-gitu.onrender.com/" aria-label="Open n8n for AI Lead Router" target="_blank" rel="noopener noreferrer">Open n8n <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="WhereWorks v3" class="project" data-category="SyntecX" data-discipline="Full-stack">
@@ -158,7 +170,10 @@
         <h3>WhereWorks v3</h3>
         <p>I upgraded the backend behind a field operations dashboard, checking compatibility across 746 API processes.</p>
         <ul class="tags"><li>PHP</li><li>REST APIs</li><li>Postman</li><li>Newman</li></ul>
-        <a class="case-link" href="projects/whereworks/" aria-label="View project WhereWorks v3">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/whereworks/" aria-label="View project WhereWorks v3">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://app.where.works/" aria-label="Live portal for WhereWorks v3" target="_blank" rel="noopener noreferrer">Live portal <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="Green Pakistan 360" class="project" data-category="Volunteer" data-discipline="Full-stack">
@@ -168,7 +183,10 @@
         <h3>Green Pakistan 360</h3>
         <p>I’m volunteering with Save The Trees on a mobile app for reporting environmental issues and documenting tree planting.</p>
         <ul class="tags"><li>Flutter</li><li>Django REST</li><li>PostGIS</li></ul>
-        <a class="case-link" href="projects/green-pakistan-360/" aria-label="View project Green Pakistan 360">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/green-pakistan-360/" aria-label="View project Green Pakistan 360">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          
+        </div>
       </div>
     </article>
 <article aria-label="The Azadi Times" class="project" data-category="Freelance" data-discipline="Full-stack">
@@ -186,7 +204,10 @@
         <h3>The Azadi Times</h3>
         <p>I connected a Next.js news site to a PHP publishing service so editors can update stories without rebuilding the whole site.</p>
         <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PHP</li><li>REST API</li></ul>
-        <a class="case-link" href="projects/the-azadi-times/" aria-label="View project The Azadi Times">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/the-azadi-times/" aria-label="View project The Azadi Times">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://azaditimes.com/" aria-label="Live site for The Azadi Times" target="_blank" rel="noopener noreferrer">Live site <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="Telenor Smart Teams" class="project" data-category="SyntecX" data-discipline="Backend">
@@ -196,7 +217,10 @@
         <h3>Telenor Smart Teams</h3>
         <p>I modernized the backend for a field team platform and checked 721 API processes used by its web and mobile clients.</p>
         <ul class="tags"><li>PHP</li><li>REST APIs</li><li>Newman</li></ul>
-        <a class="case-link" href="projects/telenor-smart-teams/" aria-label="View project Telenor Smart Teams">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/telenor-smart-teams/" aria-label="View project Telenor Smart Teams">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://www.telenorsmartteams.com/dist/#/accounts" aria-label="Live portal for Telenor Smart Teams" target="_blank" rel="noopener noreferrer">Live portal <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="Michael Lupolover" class="project" data-category="Freelance" data-discipline="Full-stack">
@@ -206,17 +230,23 @@
         <h3>Michael Lupolover</h3>
         <p>A professional site connecting Michael’s three businesses, legal background and published insights with a single point of contact.</p>
         <ul class="tags"><li>Responsive web</li><li>Contact form</li></ul>
-        <a class="case-link" href="projects/michael-lupolover/" aria-label="View project Michael Lupolover">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/michael-lupolover/" aria-label="View project Michael Lupolover">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://michaellupolover.com/" aria-label="Live site for Michael Lupolover" target="_blank" rel="noopener noreferrer">Live site <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="Support Portal" class="project" data-category="SyntecX" data-discipline="Full-stack">
-      <div class="stage scene-support"><div class="device"><img src="assets/images/projects/support-8.webp" alt="Angular 8 · Previous application grid" loading="lazy" decoding="async"><div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div></div></div>
+      <div class="stage scene-support"><div class="device"><img src="assets/images/projects/support-22.webp" alt="Angular 22 · Updated support workspace and application launcher" loading="lazy" decoding="async"><div class="upgrade"><span>Angular 8</span> → <b>Angular 22</b></div></div></div>
       <div class="project-copy">
         <div class="meta">SyntecX · Full-stack</div>
         <h3>Support Portal</h3>
         <p>I upgraded the support workspace from Angular 8 to Angular 22 and updated the PHP services behind it.</p>
         <ul class="tags"><li>Angular 22</li><li>PHP</li><li>Slim 4</li></ul>
-        <a class="case-link" href="projects/support-portal/" aria-label="View project Support Portal">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/support-portal/" aria-label="View project Support Portal">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="live-link" href="https://support.syntracx.com/dist/#/support/dashboard" aria-label="Live portal for Support Portal" target="_blank" rel="noopener noreferrer">Live portal <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </article>
 <article aria-label="Tourista" class="project" data-category="Personal" data-discipline="Full-stack">
@@ -226,7 +256,10 @@
         <h3>Tourista</h3>
         <p>I connected React Native screens to a Django REST backend for my final-year travel app. Travelers can organize itineraries and get AI-based trip recommendations.</p>
         <ul class="tags"><li>Python</li><li>Django REST</li><li>React Native</li><li>OpenRouteService</li></ul>
-        <a class="case-link" href="projects/tourista/" aria-label="View project Tourista">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/tourista/" aria-label="View project Tourista">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          
+        </div>
       </div>
     </article>
 <article aria-label="Student records" class="project" data-category="Personal" data-discipline="Full-stack">
@@ -236,7 +269,10 @@
         <h3>Student records</h3>
         <p>A searchable register for school staff. One dashboard connects student forms to a Python backend that checks submissions and saves changes.</p>
         <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>Bootstrap</li></ul>
-        <a class="case-link" href="projects/student-records/" aria-label="View project Student records">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/student-records/" aria-label="View project Student records">View project <svg aria-hidden="true"><use href="#right"/></svg></a>
+          
+        </div>
       </div>
     </article>
 <!-- STATIC_PROJECTS_END -->
@@ -251,8 +287,8 @@
 <article class="job">
       <div class="job-head"><img src="assets/images/logos/syntecx.webp" width="54" height="54" alt="" loading="lazy"><div><p class="meta">Sep 2025 – Present</p>
         <h3>Software Engineer · AI &amp; Full-Stack</h3><strong>syntecX</strong></div></div>
-      <ul class="points"><li>Rebuilt a Django agriculture service in FastAPI and PostGIS. All 328 tests passed, including checks for migrated data and existing logins.</li><li>Built weekly crop reports in English and Urdu using satellite imagery, weather forecasts and right-to-left Nastaliq text.</li><li>Led backend upgrades for WhereWorks, Telenor Smart Teams and the Support Portal. I used Postman and Newman to check that existing clients still received the responses they expected.</li></ul><ul class="tags"><li>Python</li><li>FastAPI</li><li>PHP 8.5</li><li>Slim 4</li><li>React</li><li>Angular</li><li>PostGIS</li></ul>
-      
+      <ul class="points"><li>Developed Django REST APIs for Kissan Ki Pehchan, connecting farm maps, crop recommendations, market prices and questions for agricultural experts.</li><li>Built weekly crop reports in English and Urdu using satellite imagery, weather forecasts and right-to-left Nastaliq text.</li><li>Led backend upgrades for WhereWorks, Telenor Smart Teams and the Support Portal. I used Postman and Newman to check that existing clients still received the responses they expected.</li></ul><ul class="tags"><li>Python</li><li>Django REST Framework</li><li>PHP 8.5</li><li>Slim 4</li><li>React</li><li>Angular</li><li>PostgreSQL</li></ul>
+      <div class="row-links"><a href="projects/kissan-ki-pehchan/">View LIMS · Kissan Ki Pehchan <svg aria-hidden="true"><use href="#right"/></svg></a></div>
     </article>
 <article class="job">
       <div class="job-head"><img src="assets/images/logos/leaf.svg" width="54" height="54" alt="" loading="lazy"><div><p class="meta">Ongoing</p>

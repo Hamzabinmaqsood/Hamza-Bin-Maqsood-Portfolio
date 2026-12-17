@@ -81,6 +81,17 @@ def images(row):
             for g in row.get('gallery', []) if safe(g.get('image'))]
 
 
+def live_link(row, *, card=False):
+    url = safe(row.get('live'))
+    if not url or not url.startswith('https://'):
+        return ''
+    portal = row.get('access')
+    default = ('Live portal' if portal else 'Live site') if card else ('Open portal' if portal else 'Visit website')
+    label = row.get('liveLabel') or default
+    action = link(row['live'], label, row['title'] if card else '')
+    return action.replace('<a ', '<a class="live-link" ', 1) if card else action
+
+
 def project(x, n):
     title = e(x['title'])
     cat = e(x.get('category') or 'Other')
@@ -115,7 +126,10 @@ def project(x, n):
         <h3>{title}</h3>
         <p>{e(x.get('description'))}</p>
         {tags(x)}
-        <a class="case-link" href="projects/{slug(x)}/" aria-label="View project {title}">View project {icon('right')}</a>
+        <div class="case-actions">
+          <a class="case-link" href="projects/{slug(x)}/" aria-label="View project {title}">View project {icon('right')}</a>
+          {live_link(x, card=True)}
+        </div>
       </div>
     </article>"""
 
@@ -136,7 +150,8 @@ def image_strip(row):
         previews.append(f'<button class="pick" aria-label="Show image {i+1} · {caption}" aria-pressed="{str(i==0).lower()}"><img src="{url}" alt=""></button>')
     controls = ''
     if len(shots) > 1:
-        controls = f"""<div class="gallery-bar js">
+        layout = ' many' if len(shots) > 3 else ''
+        controls = f"""<div class="gallery-bar js{layout}">
           <div class="previews">{''.join(previews)}</div>
           <span class="counter" role="status" aria-atomic="true">1 / {len(shots)}</span>
           <button class="circle earlier" aria-label="Previous image">{icon('right')}</button>
@@ -165,8 +180,9 @@ def project_page(row, number, rows, source):
     resources = source[source.index('  <link rel="icon"'):source.index('</head>')]
     resources = '\n'.join(line for line in resources.splitlines() if 'as="image"' not in line and 'certifications.' not in line)
     actions = []
-    if safe(row.get('live')):
-        actions.append(link(row['live'], 'Open portal' if row.get('access') else 'Visit website'))
+    live = live_link(row)
+    if live:
+        actions.append(live)
     if safe(row.get('github')):
         actions.append(link(row['github'], 'Source code'))
     buttons = ''.join(a.replace('<a ', '<a class="pill '+('primary' if not i else 'outline')+'" ',1)
@@ -181,7 +197,9 @@ def project_page(row, number, rows, source):
         markup = (ROOT / 'tools' / 'examples' / f'{example}.html').read_text(encoding='utf8')
         demo = f'<section id="example"><p class="eyebrow">Interactive example</p>{markup}</section>'
         buttons += f'<a class="pill outline" href="#example">Try example {icon("down")}</a>'
-    access = f'<p class="login-note">{icon("lock")} The portal is for account holders.</p>' if row.get('access') else ''
+    note = row.get('liveNote') or ('The portal is for account holders.' if row.get('access') else '')
+    lock = icon('lock') if row.get('access') else ''
+    access = f'<p class="login-note">{lock}{e(note)}</p>' if live and note else ''
     fields = ' · '.join(e(row[k]) for k in ('category','discipline') if row.get(k))
     points = ''.join(f'<p>{e(s)}</p>' for s in row.get('points', []))
     steps = ''
@@ -215,7 +233,7 @@ def project_page(row, number, rows, source):
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{data}</script>
 {resources}
-  <link rel="stylesheet" href="assets/css/project.css?v=2">
+  <link rel="stylesheet" href="assets/css/project.css?v=3">
   <script src="assets/js/gallery.js?v=3" defer></script>
 </head>
 {header}

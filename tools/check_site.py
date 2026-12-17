@@ -16,6 +16,7 @@ class Page(HTMLParser):
         self.links = []
         self.counts = Counter()
         self.cards = []
+        self.live_links = []
         self.feed(path.read_text(encoding="utf8"))
         self.close()
 
@@ -31,6 +32,8 @@ class Page(HTMLParser):
         self.counts.update(el.get('class', '').split())
         if 'case-link' in el.get('class', '').split():
             self.cards.append(el['href'])
+        if 'live-link' in el.get('class', '').split():
+            self.live_links.append(el['href'])
         if tag == 'img' and 'alt' not in el:
             raise ValueError('Missing image alternative')
         if tag == 'h1':
@@ -60,9 +63,19 @@ def check():
     if len(set(index.cards)) != index.counts['project'] or len(index.cards) != index.counts['project']:
         raise ValueError('Expected one unique page per project')
     pages = {index.path: index}
+    work = json.loads((ROOT/'content/projects.json').read_text(encoding='utf8'))
+    visible = [row for row in work if row.get('visible', True)]
+    expected = [row['live'] for row in visible if row.get('live')]
+    if Counter(index.live_links) != Counter(expected):
+        raise ValueError('Homepage live links do not match the project list')
     sitemap = (ROOT/'sitemap.xml').read_text(encoding='utf8')
-    for route in index.cards:
+    for route, row in zip(index.cards, sorted(visible, key=lambda item: int(item.get('order') or 999))):
         detail = Page(ROOT / route / 'index.html')
+        if row.get('slug') and route != f"projects/{row['slug']}/":
+            raise ValueError('Incorrect project route for ' + row['title'])
+        for field in ('live', 'github'):
+            if row.get(field) and row[field] not in detail.links:
+                raise ValueError(f'Missing {field} destination for {route}')
         if route not in sitemap or 'case-title' not in detail.ids:
             raise ValueError('Missing project title or sitemap entry for ' + route)
         if detail.counts['slide'] != detail.counts['enlarge']:

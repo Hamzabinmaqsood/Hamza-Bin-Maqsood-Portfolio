@@ -121,13 +121,17 @@ h1 i { font-size:.84em }
 .tags li { font:500 12px/1.5 var(--mono); color:var(--muted); background:var(--tint); padding:4px 9px; border-radius:6px }
 .row-links { margin-top:18px }
 .row-links a { padding:7px 0; gap:7px }
-/* One native link covers the whole project, including the view action. */
-.project-copy .case-link { display:flex; align-items:center; justify-content:space-between; padding:15px 0 3px; margin-top:18px; color:var(--brand); border-top:1px solid var(--line); font-size:14px; font-weight:700 }
+/* The case study covers the card. Its live destination is an independent action. */
+.case-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 10px; padding:13px 0 1px; margin-top:18px; color:var(--brand); border-top:1px solid var(--line); font-size:14px; font-weight:700 }
+.case-actions .case-link { display:flex; min-height:40px; gap:8px; align-items:center }
+.case-link:only-child { flex:1; justify-content:space-between }
 .case-link::after { content:""; position:absolute; inset:0; border-radius:23px; z-index:1 }
 .case-link:focus-visible { outline:none }
 .case-link:focus-visible::after { outline:3px solid var(--brand); outline-offset:4px }
-.case-link svg { background:var(--soft); border-radius:50%; width:32px; height:32px; padding:7px; transition:background .2s,color .2s }
-.project:is(:hover,:focus-within) .case-link svg { color:var(--surface); background:var(--brand) }
+.case-link svg { width:18px; height:18px; transition:transform .2s }
+.case-link:is(:hover,:focus-visible) svg { transform:translateX(3px) }
+.live-link { position:relative; z-index:2; display:inline-flex; align-items:center; min-height:40px; padding:7px 12px; border-radius:10px; font-size:13px; background:var(--soft); color:var(--brand) }
+.live-link:is(:hover,:focus-visible) { background:var(--brand); color:var(--surface) }
 .scene-students { --base:#b3cfdd }
 .scene-students .device { width:74% }
 .more { margin-top:38px; text-align:center; font-weight:700; color:var(--brand) }

@@ -176,8 +176,9 @@
   .project-copy>p { font-size:15px; margin-block:11px 16px }
   .project-copy .tags { gap:5px }
   .project-copy .tags li { font-size:11.5px; padding-inline:7px }
-  .project-copy .case-link { padding-top:11px; margin-top:16px }
+  .case-actions { padding-top:11px; margin-top:16px }
 }
 @media (max-width:390px) {
-  .case-link { font-size:13px }
+  .case-actions { font-size:13px }
+  .live-link { padding-inline:9px; font-size:12px }
 }

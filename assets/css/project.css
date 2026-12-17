@@ -17,7 +17,7 @@
 .case-text .buttons { margin-top:30px; gap:10px }
 .case-text .pill { font-size:14px; min-height:47px; padding-inline:17px }
 .login-note { font-size:13px; display:flex; gap:6px; align-items:center; margin-top:12px }
-.showcase { --back:#c1dcd5; position:relative }
+.showcase { --back:#c1dcd5; position:relative; container-type:inline-size }
 .tone-field .showcase { --back:#d2e4c9 }
 .tone-leads .showcase { --back:#d6cbed }
 .tone-teams .showcase,.tone-mobile .showcase,.tone-dashboard .showcase,.tone-students .showcase { --back:#c7dde6 }
@@ -49,6 +49,14 @@
 .pick img[src$="azadi-times.webp"] { background:white }
 .counter { white-space:nowrap; margin-inline:4px }
 .gallery-bar .circle,.light-bottom .circle,.light-top .circle { flex:none }
+@container (max-width:550px) {
+  .gallery-bar.many { display:grid; grid-template-columns:auto 1fr auto; gap:7px }
+  .gallery-bar.many .previews { grid-column:1 / -1; justify-content:safe center }
+  .gallery-bar.many .counter { grid-column:2; grid-row:2; text-align:center }
+  .gallery-bar.many .earlier { grid-column:1; grid-row:2 }
+  .gallery-bar.many .later { grid-column:3; grid-row:2 }
+  .gallery-bar.many .pick img { width:min(52px, 15cqw); height:34px }
+}
 .case-body { border-block:1px solid var(--line); padding-block:clamp(40px,5vw,75px) }
 .case-body.has-example { display:grid; align-items:start; grid-template-columns:1.3fr 1fr; gap:32px 7% }
 .case-body:not(.has-example) .story-copy { display:grid; grid-template-columns:32% 1fr; column-gap:6% }

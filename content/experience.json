@@ -4,22 +4,23 @@
     "role": "Software Engineer · AI & Full-Stack",
     "company": "syntecX",
     "points": [
-      "Rebuilt a Django agriculture service in FastAPI and PostGIS. All 328 tests passed, including checks for migrated data and existing logins.",
+      "Developed Django REST APIs for Kissan Ki Pehchan, connecting farm maps, crop recommendations, market prices and questions for agricultural experts.",
       "Built weekly crop reports in English and Urdu using satellite imagery, weather forecasts and right-to-left Nastaliq text.",
       "Led backend upgrades for WhereWorks, Telenor Smart Teams and the Support Portal. I used Postman and Newman to check that existing clients still received the responses they expected."
     ],
     "tags": [
       "Python",
-      "FastAPI",
+      "Django REST Framework",
       "PHP 8.5",
       "Slim 4",
       "React",
       "Angular",
-      "PostGIS"
+      "PostgreSQL"
     ],
     "visible": true,
     "order": 1,
-    "logo": "assets/images/logos/syntecx.webp"
+    "logo": "assets/images/logos/syntecx.webp",
+    "proof": "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend"
   },
   {
     "role": "Full-Stack Mobile Developer",

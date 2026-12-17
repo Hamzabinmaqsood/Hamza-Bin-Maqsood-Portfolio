@@ -27,30 +27,37 @@
         "caption": "DocuMind · Document search interface"
       },
       {
+        "image": "assets/images/projects/documind-upload.webp",
+        "caption": "Document upload · Index a PDF, Markdown or plain text file"
+      },
+      {
         "image": "assets/images/projects/fastapi-pgvector-rag.png",
         "caption": "A sample answer with links to its sources"
       }
     ],
-    "slug": "documind"
+    "slug": "documind",
+    "live": "https://fastapi-pgvector-rag.onrender.com/",
+    "liveLabel": "Live demo",
+    "liveNote": "Use a sample document in this shared demo. Keep private files off the server."
   },
   {
     "example": "geo",
     "title": "LIMS · Kissan Ki Pehchan",
     "category": "SyntecX",
-    "description": "I rebuilt the agriculture API and created weekly crop reports that combine satellite imagery, forecasts and field alerts in English and Urdu.",
+    "description": "I built Django APIs for farmers to check crop health, follow local market prices and ask agricultural experts about problems in their fields.",
     "tags": [
-      "FastAPI",
-      "PostGIS",
-      "ReportLab",
-      "Python"
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "ReportLab"
     ],
-    "github": "https://github.com/Hamzabinmaqsood/lims-fastapi",
+    "github": "https://github.com/Hamzabinmaqsood/KissanKiPehchan-Backend",
     "visible": true,
-    "architecture": "Field boundary → Satellite & weather data → Rules → Bilingual PDF",
+    "architecture": "Farm boundary and sowing date → Satellite and weather data → Crop advice → Bilingual PDF",
     "points": [
-      "At syntecX, I rebuilt a Django agriculture backend as an asynchronous FastAPI service backed by PostgreSQL and PostGIS. The migration included data checks and login compatibility. The test suite passed 328 tests.",
-      "The reporting service combines Sentinel Hub vegetation indices with OpenWeatherMap forecasts. Rules turn these inputs into alerts for each weekly report.",
-      "I used ReportLab to lay out the PDF in English and Urdu, including right-to-left Nastaliq text. The chart here uses fictional measurements to illustrate the two languages."
+      "At syntecX, I worked on the Python backend for Kissan Ki Pehchan. Farmers can mark a field on a map, record when they planted a crop and send photos or videos to an expert. Advisors can track which questions still need a reply.",
+      "I used Django REST Framework and PostgreSQL to connect farm records, crop recommendations and local mandi prices to the app.",
+      "For the weekly field report, I combined Sentinel Hub imagery with OpenWeatherMap forecasts. I used ReportLab to produce PDFs in English and Urdu, including right-to-left Nastaliq text. The example uses sample readings so you can switch languages and compare the same field."
     ],
     "order": 2,
     "discipline": "Backend",
@@ -63,8 +70,16 @@
         "caption": "Weather and field tools in the Urdu mobile app"
       },
       {
-        "image": "assets/images/projects/lims.webp",
-        "caption": "Kissan Ki Pehchan · Web dashboard header"
+        "image": "assets/images/projects/kissan-dashboard.webp",
+        "caption": "LIMS dashboard · Farmers, expert replies and frequently asked questions"
+      },
+      {
+        "image": "assets/images/projects/kissan-admin.webp",
+        "caption": "Django admin · User groups and community moderation"
+      },
+      {
+        "image": "assets/images/projects/kissan-status.webp",
+        "caption": "Urdu mobile app · Profile completion checklist"
       }
     ],
     "slug": "kissan-ki-pehchan"
@@ -90,6 +105,10 @@
     "visible": true,
     "slug": "olu-olufote",
     "gallery": [
+      {
+        "image": "assets/images/projects/olu-home.webp",
+        "caption": "Olu Olufote · Homepage and introduction to the Wealth Pyramid"
+      },
       {
         "image": "assets/images/projects/olu-framework.svg",
         "caption": "The Wealth Pyramid · Project illustration"
@@ -128,11 +147,19 @@
         "caption": "Lead qualification workflow in n8n"
       },
       {
+        "image": "assets/images/projects/lead-qualification.webp",
+        "caption": "Workflow detail · Gemini qualification and structured output for the CRM"
+      },
+      {
         "image": "assets/images/projects/n8n-discord-alert.png",
         "caption": "Example alert and draft response in Discord"
       }
     ],
-    "slug": "ai-lead-router"
+    "slug": "ai-lead-router",
+    "live": "https://n8n-lead-agent-gitu.onrender.com/",
+    "access": true,
+    "liveLabel": "Open n8n",
+    "liveNote": "The n8n workspace may require sign-in. Try the example below without an account."
   },
   {
     "title": "WhereWorks v3",
@@ -160,6 +187,10 @@
       {
         "image": "assets/images/projects/customers.webp",
         "caption": "Dashboard detail · Customers by business type"
+      },
+      {
+        "image": "assets/images/projects/whereworks-inventory.webp",
+        "caption": "Inventory detail · Stock by product, SKU and batch"
       }
     ],
     "order": 5,
@@ -256,6 +287,10 @@
         "caption": "Telenor Smart Teams · Sign-in page"
       },
       {
+        "image": "assets/images/projects/smart-teams-dashboard.webp",
+        "caption": "Smart Teams dashboard · Team activity, products and customer types"
+      },
+      {
         "image": "assets/images/projects/team-apis.svg",
         "caption": "Diagram · Keeping 721 API processes compatible"
       }
@@ -312,6 +347,10 @@
     ],
     "gallery": [
       {
+        "image": "assets/images/projects/support-22.webp",
+        "caption": "Angular 22 · Updated support workspace and application launcher"
+      },
+      {
         "image": "assets/images/projects/support-8.webp",
         "caption": "Angular 8 · Previous application grid"
       },
@@ -356,6 +395,14 @@
       {
         "image": "assets/images/projects/tourista-plan.webp",
         "caption": "Plan a trip with AI suggestions"
+      },
+      {
+        "image": "assets/images/projects/tourista-signup.webp",
+        "caption": "Create an account with email or a social profile"
+      },
+      {
+        "image": "assets/images/projects/tourista-preferences.webp",
+        "caption": "Travel preferences, bookings and favorites"
       }
     ],
     "slug": "tourista"
