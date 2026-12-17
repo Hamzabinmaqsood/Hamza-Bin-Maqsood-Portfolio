@@ -77,6 +77,7 @@
         card.hidden = value !== 'all' && value !== card.dataset.category && value !== card.dataset.discipline;
         if (!card.hidden) visible += 1;
       });
+      if (group === '#filters') $('.work-grid').dataset.visible = String(visible);
       if (status) $(status).textContent = visible + (group === '#filters' ? ' project' : ' credential') + (visible === 1 ? '' : 's');
     }
     $(group).addEventListener('click', event => {
@@ -93,7 +94,7 @@
     if (group === '#filters') {
       const key = new URL(location.href).searchParams.get('work');
       const button = [...$(group).querySelectorAll('button')].find(b => b.dataset.filter === key);
-      if (button) apply(button);
+      apply(button || $(group).querySelector('[data-filter="all"]'));
     }
   }
   bindFilter('#filters', '.project', '#count');

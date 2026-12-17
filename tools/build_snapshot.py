@@ -215,8 +215,8 @@ def project_page(row, number, rows, source):
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{data}</script>
 {resources}
-  <link rel="stylesheet" href="assets/css/project.css?v=1">
-  <script src="assets/js/gallery.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/css/project.css?v=2">
+  <script src="assets/js/gallery.js?v=3" defer></script>
 </head>
 {header}
   <main id="main" class="case-page wrap">
@@ -282,9 +282,14 @@ def build_project_pages(rows, html):
 
 
 
-def role(x):
+def role(x, projects):
     points = ''.join(f'<li>{e(t)}</li>' for t in x.get('points', []))
-    proof = link(x.get('proof'), 'Related project')
+    url = x.get('proof')
+    project = next((p for p in projects if url and url in (p.get('github'), p.get('live'))), None)
+    if project:
+        proof = f'<a href="projects/{slug(project)}/">View {e(project["title"])} {icon("right")}</a>'
+    else:
+        proof = link(url, 'Related project')
     logo = safe(x.get('logo'))
     badge = f'<img src="{logo}" width="54" height="54" alt="" loading="lazy">' if logo else ''
     return f"""<article class="job">
@@ -351,7 +356,7 @@ def build():
         'FILTERS': project_filters(projects),
         'CERTIFICATES': '\n'.join(credential(x) for x in certs),
         'CERTFILTERS': filters(certs, {'training': 'Training', 'internship': 'Internships'}),
-        'EXPERIENCE': '\n'.join(role(x) for x in items('experience')),
+        'EXPERIENCE': '\n'.join(role(x, projects) for x in items('experience')),
         'SKILLS': '\n'.join(f'<div><dt>{e(x["title"])}</dt><dd>{e(" · ".join(x.get("items", [])))}</dd></div>'
                             for x in items('skills')),
         'CONTACT': contact(site)

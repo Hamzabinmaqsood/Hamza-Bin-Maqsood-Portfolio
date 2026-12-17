@@ -35,6 +35,7 @@
 .enlarge img { max-height:100%; max-width:100%; width:auto; height:auto; border-radius:10px; box-shadow:0 16px 30px -16px #0f332f66,0 2px 5px #01242314 }
 .enlarge img[src$=".svg"] { width:91% }
 .tone-mobile .enlarge img,.tone-field .slide:first-child img { border:4px solid #1b2e30; border-radius:18px }
+.tone-mobile .slide a.enlarge { aspect-ratio:1.18; max-height:560px }
 .tone-press .slide:first-child img { padding:9% 6%; background:#fffefa; width:94% }
 .enlarge span { position:absolute; top:12px; right:12px; display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:#fffc; color:#15332f; box-shadow:0 2px 8px #173a3314 }
 .enlarge:hover span { background:white }
@@ -93,6 +94,8 @@ body:has(#lightbox[open]) { overflow:hidden }
   .case-text .buttons { margin-top:22px }
   .case-text .buttons .pill { padding-inline:13px; font-size:13px; min-height:44px }
   .showcase { margin-top:29px }
+  .tone-mobile .slide a.enlarge { aspect-ratio:4/5; max-height: min(540px, 70svh) }
+  .tone-field .slide a.enlarge { aspect-ratio:1.1 }
   .slide figcaption { font-size:13px }
   .enlarge span { top:7px; right:7px; width:30px; height:30px }
   .gallery-bar { gap:6px; margin-top:6px }

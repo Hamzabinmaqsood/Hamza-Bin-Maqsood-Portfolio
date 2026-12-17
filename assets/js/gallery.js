@@ -11,7 +11,7 @@
   const counter = document.querySelectorAll('.counter');
   const total = links.length;
   let index = 0;
-  let frame;
+  let scrollTimer;
   let pointerX = null;
 
   function paint(i) {
@@ -31,19 +31,27 @@
 
   function jump(next, instant = false) {
     const i = (next + total) % total;
+    clearTimeout(scrollTimer);
     paint(i);
     strip.scrollTo({left:i * strip.clientWidth,
       behavior:instant || reduced.matches || lightbox.open ? 'instant' : 'smooth'});
   }
   paint(index);
-  strip.addEventListener('scroll', () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      if (lightbox.open || !strip.clientWidth) return;
-      const i = Math.max(0, Math.min(total-1, Math.round(strip.scrollLeft / strip.clientWidth)));
-      if (i !== index) paint(i);
-    });
-  }, {passive:true});
+  // Wait for a swipe to settle. Intermediate frames of a smooth scroll
+  // must not undo a selection or announce the wrong slide to screen readers.
+  function syncSelection() {
+    if (lightbox.open || !strip.clientWidth) return;
+    const i = Math.max(0, Math.min(total-1, Math.round(strip.scrollLeft / strip.clientWidth)));
+    if (i !== index) paint(i);
+  }
+  if ('onscrollend' in strip) {
+    strip.addEventListener('scrollend', syncSelection);
+  } else {
+    strip.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(syncSelection, 120);
+    }, {passive:true});
+  }
   picks.forEach((btn,i) => btn.addEventListener('click', () => jump(i)));
   for (const button of document.querySelectorAll('.earlier, .later')) {
     button.hidden = total === 1;
