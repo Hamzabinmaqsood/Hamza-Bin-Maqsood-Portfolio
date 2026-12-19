@@ -51,8 +51,8 @@ def link(url, title, context=""):
     return f'<a href="{safe(url)}"{label} target="_blank" rel="noopener noreferrer">{e(title)} {icon()}</a>'
 
 
-def tags(row):
-    return '<ul class="tags">' + ''.join(f'<li>{e(t)}</li>' for t in row.get('tags', [])) + '</ul>'
+def tags(row, *, limit=None):
+    return '<ul class="tags">' + ''.join(f'<li>{e(t)}</li>' for t in row.get('tags', [])[:limit]) + '</ul>'
 
 
 def filters(data, labels):
@@ -85,6 +85,10 @@ def images(row):
             for g in row.get('gallery', []) if safe(g.get('image'))]
 
 
+def short_title(row):
+    return row.get('shortTitle') or row['title']
+
+
 def live_link(row, *, card=False):
     url = safe(row.get('live'))
     if not url or not url.startswith('https://'):
@@ -92,12 +96,12 @@ def live_link(row, *, card=False):
     portal = row.get('access')
     default = ('Live portal' if portal else 'Live site') if card else ('Open portal' if portal else 'Visit website')
     label = row.get('liveLabel') or default
-    action = link(row['live'], label, row['title'] if card else '')
+    action = link(row['live'], label, short_title(row) if card else '')
     return action.replace('<a ', '<a class="live-link" ', 1) if card else action
 
 
 def project(x, n):
-    title = e(x['title'])
+    title = e(short_title(x))
     cat = e(x.get('category') or 'Other')
     discipline = e(x.get('discipline'))
     style = e(x.get('style') or 'screen')
@@ -129,7 +133,7 @@ def project(x, n):
         <div class="meta">{label}</div>
         <h3>{title}</h3>
         <p>{e(x.get('description'))}</p>
-        {tags(x)}
+        {tags(x, limit=4)}
         <div class="case-actions">
           <a class="case-link" href="projects/{slug(x)}/" aria-label="View project {title}">View project {icon('right')}</a>
           {live_link(x, card=True)}
@@ -209,7 +213,7 @@ def project_page(row, number, rows, source):
     note = row.get('liveNote') or ('The portal is for account holders.' if row.get('access') else '')
     lock = icon('lock') if row.get('access') else ''
     access = f'<p class="login-note">{lock}{e(note)}</p>' if live and note else ''
-    fields = ' · '.join(e(row[k]) for k in ('category','discipline') if row.get(k))
+    fields = e(row.get('role')) or ' · '.join(e(row[k]) for k in ('category','discipline') if row.get(k))
     points = ''.join(f'<p>{e(s)}</p>' for s in row.get('points', []))
     steps = ''
     if row.get('architecture'):
@@ -217,8 +221,8 @@ def project_page(row, number, rows, source):
         steps = f'<h3>Workflow</h3><ol class="steps">{actions}</ol>'
     prev_row, next_row = rows[number-1], rows[(number+1) % len(rows)]
     navigation = f"""<div class="neighbors" aria-label="Browse projects">
-        <a rel="prev" href="../{slug(prev_row)}/"><small>Previous project</small><strong>{icon("right")} {e(prev_row['title'])}</strong></a>
-        <a rel="next" href="../{slug(next_row)}/"><small>Next project</small><strong>{e(next_row['title'])} {icon("right")}</strong></a>
+        <a rel="prev" href="../{slug(prev_row)}/"><small>Previous project</small><strong>{icon("right")} {e(short_title(prev_row))}</strong></a>
+        <a rel="next" href="../{slug(next_row)}/"><small>Next project</small><strong>{e(short_title(next_row))} {icon("right")}</strong></a>
       </div>""" if len(rows)>1 else ''
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': AUTHOR, 'item': HOME},

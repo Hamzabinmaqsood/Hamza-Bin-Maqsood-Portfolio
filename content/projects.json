@@ -1,5 +1,60 @@
 [
   {
+    "title": "CiteTrail — Verified LangGraph Agentic RAG & MCP Platform",
+    "shortTitle": "CiteTrail",
+    "slug": "citetrail",
+    "category": "Personal",
+    "discipline": "AI engineering",
+    "role": "AI Engineering / Agentic Systems / Full-Stack",
+    "visible": true,
+    "order": -1,
+    "style": "screen",
+    "description": "A LangGraph agent retries weak searches and cites the passages behind each answer. If the evidence falls short, it says so. An MCP server lets other AI apps search the same documents.",
+    "tags": [
+      "LangGraph",
+      "FastAPI",
+      "pgvector",
+      "Gemini API",
+      "Python",
+      "LangChain",
+      "PostgreSQL",
+      "MCP (Model Context Protocol)",
+      "LangSmith",
+      "Docker",
+      "Vercel",
+      "GitHub Actions",
+      "pytest"
+    ],
+    "live": "https://citetrail.vercel.app/",
+    "liveLabel": "Live demo",
+    "liveNote": "Live & Production-Ready · Try the sample questions without a token. An API token (API_TOKEN) unlocks uploads and queries in the private workspace.",
+    "github": "https://github.com/Hamzabinmaqsood/LangGraph-Agentic-Workflow",
+    "points": [
+      "Select “Find a fact” in the public demo and send the sample question about backups. CiteTrail answers “21 days.” Open the inline citation to read the policy behind that number, then expand the execution trace to see how the agent checked it.",
+      "I replaced a single search with a typed LangGraph workflow. It plans a query, retrieves passages and grades whether they cover the whole question. If evidence is weak, the agent rewrites the query and searches once more. It withholds the answer if the evidence still falls short or a citation fails verification.",
+      "I built the FastAPI service to split PDFs, Markdown and text files into overlapping passages. Gemini embeds each passage, and pgvector ranks matches by cosine similarity in PostgreSQL on Neon. Gemini drafts the answer, then the verifier checks each quote against its source and each claim against the quoted text.",
+      "I also built a standalone, read-only MCP server. External AI clients can list documents, inspect their passages and search the same knowledge base.",
+      "Optional LangSmith tracing records each step. I built a repeatable evaluation with 18 sample questions. The local baseline correctly declined all six unanswerable questions and returned supported answers for 10 of the other 12. This run used a local provider without live Gemini calls.",
+      "GitHub Actions runs pytest across the API, workflow, model provider, evaluation and MCP tools. I use Docker Compose for local setup and Vercel for the live serverless app."
+    ],
+    "architecture": "Plan query → Retrieve passages → Grade evidence → Retry once or abstain if needed → Draft answer → Verify citations",
+    "gallery": [
+      {
+        "image": "assets/images/projects/citetrail-workspace.png",
+        "caption": "CiteTrail workspace with three sample documents, a document filter and a retrieval limit"
+      },
+      {
+        "image": "assets/images/projects/citetrail-answer.png",
+        "caption": "The sample policy’s 21-day backup rule, its source passage and the agent’s execution trace"
+      },
+      {
+        "image": "assets/images/projects/citetrail-dark.png",
+        "caption": "CiteTrail in dark mode with prompts to summarize, find facts and compare sources"
+      }
+    ],
+    "seoDescription": "Explore CiteTrail, an agentic RAG platform built with LangGraph, FastAPI, pgvector and Gemini. Inspect verified citations, query retries and read-only MCP tools."
+  },
+  {
     "example": "docs",
     "title": "DocuMind",
     "category": "Personal",
