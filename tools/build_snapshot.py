@@ -173,6 +173,11 @@ def image_strip(row):
 
 def project_page(row, number, rows, source):
     name = e(row['title'])
+    heading = name
+    brand, separator, subtitle = name.partition(' — ')
+    if separator and brand == e(short_title(row)):
+        heading = (f'{brand}<span class="sr-only">{separator}</span>'
+                   f'<span class="case-subtitle">{subtitle}</span>')
     desc = e(row.get('description'))
     cover = images(row)
     title = f"{row.get('seoTitle') or row['title']} | {AUTHOR}"
@@ -245,7 +250,7 @@ def project_page(row, number, rows, source):
   <meta name="author" content="{AUTHOR}">
   {head}
 {resources}
-  <link rel="stylesheet" href="assets/css/project.css?v=3">
+  <link rel="stylesheet" href="assets/css/project.css?v=4">
   <script src="assets/js/gallery.js?v=3" defer></script>
 </head>
 {header}
@@ -257,7 +262,7 @@ def project_page(row, number, rows, source):
     <section class="case-intro tone-{e(row.get('style'))}" aria-labelledby="case-title">
       <div class="case-text">
         <p class="eyebrow">{fields}</p>
-        <h1 id="case-title">{name}</h1>
+        <h1 id="case-title">{heading}</h1>
         <p class="case-summary">{desc}</p>
         <h2>Skills &amp; tools</h2>
         {tags(row)}

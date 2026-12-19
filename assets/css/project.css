@@ -9,8 +9,9 @@
 .breadcrumb span,.neighbors small,.counter { color:var(--muted); font:500 12px/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase }
 .case-intro { display:grid; grid-template-columns:minmax(0,42fr) minmax(0,55fr); align-items:center; gap:5%; padding-bottom:clamp(44px,6vw,84px) }
 .case-text,.showcase,.case-body>* { min-width:0 }
-.case-text .eyebrow { margin-bottom:16px }
+.case-text .eyebrow { margin-bottom:16px; text-wrap:balance }
 .case-text h1 { font-size:clamp(43px,5.2vw,76px); line-height:1.05; letter-spacing:-.066em; overflow-wrap:anywhere; margin:0 0 20px -.04em }
+.case-subtitle { display:block; margin-top:12px; font-size:clamp(21px,2vw,28px); line-height:1.2; letter-spacing:-.035em; text-wrap:balance }
 .case-summary { font-size:clamp(17px,1.42vw,20px); line-height:1.6; letter-spacing:-.015em; text-wrap:pretty }
 .case-text h2 { font-size:16px; letter-spacing:-.02em; margin:26px 0 12px }
 .case-text .tags li { background:var(--soft); color:var(--brand); font-size:13px; padding:5px 10px }
